@@ -11,10 +11,13 @@ luz de freno y sostiene un intermitente a cada lado.
 
 - `soporte_intermitentes_v2.scad` / `soporte_intermitentes_v2.stl`
 - Barra de 6 mm con 2 agujeros M4 a 80 mm; bloques de 12 mm en cada extremo que
-  sobresalen 18 mm (alto total 24 mm); agujero de 10 mm a lo largo de cada bloque,
-  centrado a 9 mm de la cara libre del bloque.
+  sobresalen 18 mm (alto total 24 mm); agujero cilíndrico de Ø10 mm a lo largo de cada
+  bloque, centrado a 9 mm de la cara libre del bloque.
+- Nervios diagonales (3,5 mm) a ambos lados de cada bloque, dejando 21 mm libres en el
+  centro para la tuerca M10 del intermitente. La barra se ensancha a 28 mm en los extremos.
 - No acotado en el croquis (ajustable): largo total `total_len` = 180 mm y ancho `width` = 18 mm.
-- Imprimir con la barra plana sobre la cama y los bloques hacia arriba, sin soportes.
+- Imprimir con la barra plana sobre la cama y los bloques hacia arriba. El agujero de Ø10 es horizontal:
+  imprime bien como puente; si se descuelga un poco, repásalo con una broca de 10.
 
 ## v1 – primer diseño
 
