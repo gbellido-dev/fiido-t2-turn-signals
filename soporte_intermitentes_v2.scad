@@ -59,7 +59,7 @@ knuckle_gap   = 0.4;   // holgura entre nudillos
 outer_knuckle = 5;     // ancho de cada nudillo exterior (parte móvil, unido al nervio)
 detent_r      = 1.0;   // radio del resalte de enclavamiento
 detent_pos    = 3.7;   // distancia del resalte al eje
-detent_interf = 0.3;   // cuánto tiene que flexar el muelle para que salte
+detent_interf = 0.45;  // cuánto tiene que flexar el muelle para que salte
 detent_gap    = 0.25;  // holgura de impresión alrededor del resalte
 
 /* [Cabezas/tuercas M4] */

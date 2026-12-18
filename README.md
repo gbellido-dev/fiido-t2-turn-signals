@@ -32,7 +32,7 @@ luz de freno y sostiene un intermitente a cada lado.
     unidos directamente a los nervios del bloque.
   - Un resalte en cada cara del nudillo central encaja en una muesca de los nudillos de los
     bordes. Los brazos laterales (nudillo + nervio) están separados del centro por una
-    ranura y flexan 0,3 mm para que el resalte salte con un golpe.
+    ranura y flexan 0,45 mm para que el resalte salte con un golpe.
   - Giro libre comprobado: ~110° hacia el lado de los bloques y ~45° hacia la cara plana.
   - Después de imprimir, mueve cada bisagra con la mano hasta que gire suave.
 
