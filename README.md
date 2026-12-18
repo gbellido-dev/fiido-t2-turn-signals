@@ -16,6 +16,8 @@ luz de freno y sostiene un intermitente a cada lado.
 - Nervios diagonales (3,5 mm) a ambos lados de cada bloque, dejando 21 mm libres en el
   centro para la tuerca M10 del intermitente.
 - Largo total 140 mm, ancho constante 28 mm.
+- Puente pasacables en el centro (hueco libre 14 × 10 mm, 16 mm de largo), orientado en
+  el mismo eje que los agujeros de los intermitentes para recoger sus cables.
 - Rebaje hexagonal de 3,5 mm en los agujeros M4 (cara de los bloques) para que la
   cabeza o tuerca M4 quede enrasada y no choque con la tuerca M10 del intermitente.
 - Imprimir con la barra plana sobre la cama y los bloques hacia arriba. El agujero de Ø10 es horizontal:

@@ -31,6 +31,13 @@ nut_clear   = 21;      // hueco libre entre nervios para la tuerca M10 (19,6 mm 
 rib_t       = 3.5;     // grosor de cada nervio
 rib_len     = 24;      // cuánto se alarga el nervio sobre la barra
 
+/* [Puente pasacables central] */
+cable_bridge = true;
+bridge_len   = 16;     // largo del puente (en el eje de la pieza)
+bridge_in_w  = 14;     // ancho libre para los cables
+bridge_in_h  = 10;     // alto libre para los cables (desde la barra)
+bridge_wall  = 3;      // grosor de paredes y techo
+
 /* [Cabezas/tuercas M4] */
 m4_recess       = true;  // rebaje hexagonal en la cara de los bloques para la cabeza/tuerca M4
 m4_recess_af    = 7.4;   // entre caras (admite tuerca M4 y cabeza Allen de 7 mm)
@@ -57,10 +64,23 @@ module rib(s, y0) {
     }
 }
 
+// puente en forma de U invertida; el hueco va a lo largo de la pieza (eje X),
+// igual que los agujeros de los intermitentes
+module bridge() {
+    ow = bridge_in_w + 2 * bridge_wall;
+    oh = bar_t + bridge_in_h + bridge_wall;
+    difference() {
+        translate([-bridge_len / 2, -ow / 2, 0]) cube([bridge_len, ow, oh]);
+        translate([-bridge_len / 2 - 1, -bridge_in_w / 2, bar_t - eps])
+            cube([bridge_len + 2, bridge_in_w, bridge_in_h]);
+    }
+}
+
 module bracket() {
     difference() {
         union() {
             rounded_box(total_len, width, bar_t, corner_r);
+            if (cable_bridge) bridge();
             for (s = [-1, 1]) {
                 // bloque extremo
                 intersection() {
