@@ -13,12 +13,20 @@ luz de freno y sostiene un intermitente a cada lado.
 - Barra de 6 mm con 2 agujeros M4 a 80 mm; bloques de 12 mm en cada extremo que
   sobresalen 18 mm (alto total 24 mm); agujero cilíndrico de Ø10 mm a lo largo de cada
   bloque, centrado a 9 mm de la cara libre del bloque.
-- Nervios diagonales (3,5 mm) a ambos lados de cada bloque, dejando 21 mm libres en el
+- Nervios diagonales cortos (3,5 mm de grueso, 10 mm de largo) a ambos lados de cada bloque, dejando 21 mm libres en el
   centro para la tuerca M10 del intermitente.
 - Largo total 160 mm, ancho constante 28 mm.
 - Puente pasacables en arco en el centro (hueco 14 mm de ancho × 12 mm de alto, 20 mm de
   largo, arco de 4 mm con acuerdos redondeados de 3 mm a la barra), orientado en
   el mismo eje que los agujeros de los intermitentes para recoger sus cables.
+- **Bisagra abatible impresa** (print-in-place, todo plástico, sin montaje) entre la base y
+  cada bloque, a 50,5 mm del centro. Eje en el ancho de la barra: en la bici el intermitente
+  se abate hacia delante/atrás ante un golpe en vez de partirse. Un resalte con muesca lo
+  mantiene en posición; el nudillo exterior, separado por una ranura, hace de muelle.
+  Giro libre: >120° hacia el lado de los bloques y ~45° hacia la cara plana.
+  Después de imprimir, mueve cada bisagra con la mano hasta que gire suave.
+
+  ![bisagra](img/detalle_bisagra.png) ![abatido](img/abatido.png)
 - Agujeros M4 pasantes simples (rebaje hexagonal opcional con `m4_recess = true`).
 - Imprimir con la barra plana sobre la cama y los bloques hacia arriba. El agujero de Ø10 es horizontal:
   imprime bien como puente; si se descuelga un poco, repásalo con una broca de 10.
