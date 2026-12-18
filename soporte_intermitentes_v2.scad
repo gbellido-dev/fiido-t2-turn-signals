@@ -50,7 +50,7 @@ notch_round   = 1.5;   // redondeo de las aristas de la muesca (para no dañar e
 /* [Bisagra abatible impresa (print-in-place)] */
 hinge         = true;
 pin_mode      = "printed"; // "printed" = pasador impreso; "screw" = agujero pasante para tornillo M3
-screw_pin_d   = 3.2;       // agujero para el tornillo M3 en modo "screw"
+screw_pin_d   = 3.2;       // agujero pasante en modo "screw" (3.2 = tornillo M3, 2.2 = varilla de 2 mm)
 hinge_x       = 50.5;  // distancia del centro de la pieza al eje de cada bisagra
 hinge_r       = 5;     // radio de los nudillos (el eje queda a esta altura de la cama)
 pin_d         = 4.5;   // pasador impreso

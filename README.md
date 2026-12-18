@@ -14,6 +14,8 @@ luz de freno y sostiene un intermitente a cada lado.
 - `soporte_intermitentes_v2_M3.stl` – bisagras con **agujero pasante de 3,2 mm** para un
   tornillo M3 como eje (tornillo M3 × 30 mm + tuerca autoblocante). Se genera con
   `pin_mode = "screw"`.
+- `soporte_intermitentes_v2_varilla2.stl` – bisagras con **agujero pasante de 2,2 mm** para
+  una varilla metálica de 2 mm como eje (`pin_mode = "screw"`, `screw_pin_d = 2.2`).
 - Barra de 6 mm con 2 agujeros M4 a 80 mm; bloques de 12 mm en cada extremo que
   sobresalen 18 mm (alto total 24 mm); agujero cilíndrico de Ø10 mm a lo largo de cada
   bloque, centrado a 9 mm de la cara libre del bloque.
