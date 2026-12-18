@@ -29,7 +29,7 @@ corner_r  = 2;         // redondeo de cantos verticales
 ribs        = true;
 nut_clear   = 21;      // hueco libre entre nervios para la tuerca M10 (19,6 mm entre vértices)
 rib_t       = 3.5;     // grosor de cada nervio
-rib_len     = 10;      // cuánto se alarga el nervio sobre la barra
+rib_len     = 10;      // largo del nervio si no hay bisagra (con bisagra llega hasta su eje)
 
 /* [Puente pasacables central] */
 cable_bridge = true;
@@ -46,8 +46,7 @@ hinge_r       = 5;     // radio de los nudillos (el eje queda a esta altura de l
 pin_d         = 4.5;   // pasador impreso
 pin_gap       = 0.35;  // holgura radial pasador-agujero
 knuckle_gap   = 0.4;   // holgura entre nudillos
-outer_knuckle = 5;     // ancho de cada nudillo exterior (parte fija, hace de muelle)
-spring_slot   = 14;    // largo de la ranura que convierte el nudillo exterior en muelle
+outer_knuckle = 5;     // ancho de cada nudillo exterior (parte móvil, unido al nervio)
 detent_r      = 1.0;   // radio del resalte de enclavamiento
 detent_pos    = 3.7;   // distancia del resalte al eje
 detent_interf = 0.3;   // cuánto tiene que flexar el muelle para que salte
@@ -63,6 +62,8 @@ eps = 0.01;
 
 width   = nut_clear + 2 * rib_t;        // ancho constante de la base (28 mm)
 total_h = bar_t + block_h;
+// con bisagra, el nervio baja desde lo alto del bloque hasta el eje de la bisagra
+rib_len_eff = hinge ? total_len / 2 - block_len - hinge_x : rib_len;
 stem_z  = total_h - stem_from_bottom;   // = 15 con los valores por defecto
 
 module rounded_box(l, w, h, r) {
@@ -75,7 +76,7 @@ module rib(s, y0) {
     x_face = s * (total_len / 2 - block_len);      // cara interior del bloque
     hull() {
         translate([x_face - eps / 2, y0, 0]) cube([eps, rib_t, total_h]);
-        translate([x_face - s * rib_len - eps / 2, y0, 0]) cube([eps, rib_t, bar_t]);
+        translate([x_face - s * rib_len_eff - eps / 2, y0, 0]) cube([eps, rib_t, bar_t]);
     }
 }
 
@@ -144,43 +145,63 @@ module bracket_solid() {
 }
 
 // ---------------- bisagra ----------------
+// Nudillo central  -> parte fija (base), con agujero para el pasador y resaltes.
+// Nudillos de los bordes + pasador -> parte móvil, unidos a los nervios del bloque.
+// Los brazos laterales móviles (nudillo + nervio) están separados del centro por
+// una ranura y flexan hacia fuera para que el resalte salte de su muesca.
 hz = hinge_r;                                        // altura del eje
-cw = width - 2 * outer_knuckle - 2 * knuckle_gap;    // ancho del nudillo central (móvil)
+cw = width - 2 * outer_knuckle - 2 * knuckle_gap;    // ancho del nudillo central (fijo)
 big = 200;
+x_block = total_len / 2 - block_len;                 // cara interior del bloque
+bump_c  = cw / 2 + knuckle_gap + detent_interf - detent_r;         // centro de la esfera del resalte (en Y)
 
 module axis_cyl(r, w) {          // cilindro en el eje de la bisagra derecha, a lo largo de Y
     translate([hinge_x, 0, hz]) rotate([90, 0, 0]) cylinder(r = r, h = w, center = true);
 }
 
-// posición del resalte respecto al eje (apunta hacia el centro de la pieza)
+// resalte/muesca: al lado del eje, hacia el centro de la pieza
 module detent_at(y, r) {
     translate([hinge_x - detent_pos, y, hz]) sphere(r = r, $fn = 32);
 }
 
-// parte móvil derecha: bloque + nervios + tramo de barra + nudillo central
+// parte móvil derecha: bloque + nervios + nudillos de los bordes + pasador
 module moving_right() {
-    bump_c = cw / 2 + knuckle_gap + detent_interf - detent_r;   // centro de la esfera del resalte
     difference() {
         union() {
-            difference() {
-                intersection() {
-                    bracket_solid();
-                    translate([hinge_x, -big / 2, -1]) cube([big, big, big]);
-                }
-                // hueco para los nudillos exteriores fijos
-                for (sy = [-1, 1])
-                    translate([0, sy * (cw / 2 + width) / 2, 0])
-                        axis_cyl(hinge_r + knuckle_gap, (width - cw) / 2 + width / 2 + 1);
+            intersection() {
+                bracket_solid();
+                translate([hinge_x, -big / 2, -1]) cube([big, big, big]);
             }
-            axis_cyl(hinge_r, cw);                          // nudillo central
-            for (sy = [-1, 1]) detent_at(sy * bump_c, detent_r);   // resaltes
+            for (sy = [-1, 1])
+                translate([0, sy * (width / 2 - outer_knuckle / 2), 0])
+                    axis_cyl(hinge_r, outer_knuckle);       // nudillos de los bordes
+            axis_cyl(pin_d / 2, width - 2 * eps);            // pasador
         }
-        axis_cyl(pin_d / 2 + pin_gap, width + 2);           // agujero del pasador
+        // hueco para el nudillo central fijo (sin cortar el pasador)
+        difference() {
+            axis_cyl(hinge_r + knuckle_gap, cw + 2 * knuckle_gap);
+            axis_cyl(pin_d / 2, width);
+        }
+        // ranuras que liberan los brazos laterales para que hagan de muelle
+        difference() {
+            for (sy = [-1, 1])
+                translate([hinge_x - 1, sy > 0 ? cw / 2 : -cw / 2 - knuckle_gap, -1])
+                    cube([x_block - hinge_x + 1, knuckle_gap, big]);
+            axis_cyl(pin_d / 2, width);
+        }
+        // muescas para los resaltes
+        for (sy = [-1, 1]) detent_at(sy * bump_c, detent_r + detent_gap);
     }
 }
 
 module fixed_part() {
-    bump_c = cw / 2 + knuckle_gap + detent_interf - detent_r;
+    // resaltes de enclavamiento (después de los cortes para que no se los coman)
+    for (m = [0, 1]) mirror([m, 0, 0])
+        for (sy = [-1, 1])
+            intersection() {
+                detent_at(sy * bump_c, detent_r);
+                translate([0, sy > 0 ? cw / 2 - 1 : -big, 0]) cube([big, big - cw / 2 + 1, big]);
+            }
     difference() {
         union() {
             intersection() {
@@ -188,29 +209,16 @@ module fixed_part() {
                 translate([-hinge_x, -big / 2, -1]) cube([2 * hinge_x, big, big]);
             }
             for (m = [0, 1]) mirror([m, 0, 0]) {
-                // nudillos exteriores
-                for (sy = [-1, 1])
-                    translate([0, sy * (width / 2 - outer_knuckle / 2), 0])
-                        axis_cyl(hinge_r, outer_knuckle);
-                // pasador
-                axis_cyl(pin_d / 2, width - 2 * eps);
+                axis_cyl(hinge_r, cw);                                   // nudillo central
             }
         }
         for (m = [0, 1]) mirror([m, 0, 0]) {
-            // hueco para el nudillo central móvil
+            // hueco para los nudillos móviles de los bordes (|y| > cw/2)
             difference() {
-                axis_cyl(hinge_r + knuckle_gap, cw + 2 * knuckle_gap);
-                axis_cyl(pin_d / 2, width);
+                axis_cyl(hinge_r + knuckle_gap, width + 2);
+                axis_cyl(hinge_r + 1, cw);
             }
-            // ranuras-muelle: separan el nudillo exterior del resto de la barra
-            difference() {
-                for (sy = [-1, 1])
-                    translate([hinge_x - spring_slot, sy > 0 ? cw / 2 : -cw / 2 - knuckle_gap, -1])
-                        cube([spring_slot + 1, knuckle_gap, big]);
-                axis_cyl(pin_d / 2, width);       // sin cortar el pasador
-            }
-            // muescas para los resaltes
-            for (sy = [-1, 1]) detent_at(sy * bump_c, detent_r + detent_gap);
+            axis_cyl(pin_d / 2 + pin_gap, width + 2);                    // agujero del pasador
         }
     }
 }

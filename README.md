@@ -13,7 +13,7 @@ luz de freno y sostiene un intermitente a cada lado.
 - Barra de 6 mm con 2 agujeros M4 a 80 mm; bloques de 12 mm en cada extremo que
   sobresalen 18 mm (alto total 24 mm); agujero cilíndrico de Ø10 mm a lo largo de cada
   bloque, centrado a 9 mm de la cara libre del bloque.
-- Nervios diagonales cortos (3,5 mm de grueso, 10 mm de largo) a ambos lados de cada bloque, dejando 21 mm libres en el
+- Nervios diagonales (3,5 mm) a ambos lados de cada bloque que bajan hasta la bisagra, dejando 21 mm libres en el
   centro para la tuerca M10 del intermitente.
 - Largo total 160 mm, ancho constante 28 mm.
 - Puente pasacables en arco en el centro (hueco 14 mm de ancho × 12 mm de alto, 20 mm de
@@ -21,10 +21,14 @@ luz de freno y sostiene un intermitente a cada lado.
   el mismo eje que los agujeros de los intermitentes para recoger sus cables.
 - **Bisagra abatible impresa** (print-in-place, todo plástico, sin montaje) entre la base y
   cada bloque, a 50,5 mm del centro. Eje en el ancho de la barra: en la bici el intermitente
-  se abate hacia delante/atrás ante un golpe en vez de partirse. Un resalte con muesca lo
-  mantiene en posición; el nudillo exterior, separado por una ranura, hace de muelle.
-  Giro libre: >120° hacia el lado de los bloques y ~45° hacia la cara plana.
-  Después de imprimir, mueve cada bisagra con la mano hasta que gire suave.
+  se abate hacia delante/atrás ante un golpe en vez de partirse.
+  - Nudillo central: parte fija. Nudillos de los bordes + pasador de 4,5 mm: parte móvil,
+    unidos directamente a los nervios del bloque.
+  - Un resalte en cada cara del nudillo central encaja en una muesca de los nudillos de los
+    bordes. Los brazos laterales (nudillo + nervio) están separados del centro por una
+    ranura y flexan 0,3 mm para que el resalte salte con un golpe.
+  - Giro libre comprobado: ~110° hacia el lado de los bloques y ~45° hacia la cara plana.
+  - Después de imprimir, mueve cada bisagra con la mano hasta que gire suave.
 
   ![bisagra](img/detalle_bisagra.png) ![abatido](img/abatido.png)
 - Agujeros M4 pasantes simples (rebaje hexagonal opcional con `m4_recess = true`).
