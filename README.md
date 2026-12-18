@@ -35,7 +35,8 @@ luz de freno y sostiene un intermitente a cada lado.
   - Después de imprimir, mueve cada bisagra con la mano hasta que gire suave.
 
   ![bisagra](img/detalle_bisagra.png) ![abatido](img/abatido.png)
-- Muesca en U para cable (6 mm de ancho, 8 mm de fondo) en el borde de la barra, a 20 mm
+- Muesca en U para cable (6 mm de ancho, 8 mm de fondo, aristas redondeadas R1,5 para no
+  dañar el cable) en el borde de la barra, a 20 mm
   del agujero M4 hacia el puente (`notch_x`, `notch_side`, `notch_depth`).
 
   ![muesca](img/detalle_muesca.png) ![bisagra M3](img/detalle_bisagra_M3.png)

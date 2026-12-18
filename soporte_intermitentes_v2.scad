@@ -45,6 +45,7 @@ notch_x       = -20;   // posición en X del centro de la muesca (20 mm del aguj
 notch_side    = 1;     // borde donde se abre: 1 = +Y, -1 = -Y
 notch_w       = 6;     // ancho
 notch_depth   = 8;     // profundidad desde el borde
+notch_round   = 1.5;   // redondeo de las aristas de la muesca (para no dañar el cable)
 
 /* [Bisagra abatible impresa (print-in-place)] */
 hinge         = true;
@@ -123,6 +124,46 @@ module bridge() {
     }
 }
 
+// perfil en planta de la muesca: U abierta hacia el borde, con las esquinas
+// de la entrada redondeadas
+module notch_2d() {
+    offset(r = -notch_round) offset(delta = notch_round)
+        translate([notch_x, notch_side * width / 2]) mirror([0, notch_side < 0 ? 1 : 0]) {
+            hull() {
+                translate([0, -(notch_depth - notch_w / 2)]) circle(d = notch_w);
+                translate([-notch_w / 2, 0]) square([notch_w, eps]);
+            }
+            // exterior de la barra (para redondear la entrada)
+            translate([-notch_w / 2 - 3 * notch_round, 0]) square([notch_w + 6 * notch_round, 10]);
+        }
+}
+
+// la muesca recortada al interior de la barra (para redondear solo sus aristas)
+module notch_2d_inner() {
+    intersection() {
+        notch_2d();
+        translate([-big / 2, -width / 2]) square([big, width]);
+    }
+}
+
+module notch_cut() {
+    n = 10;
+    // corte pasante
+    translate([0, 0, -1]) linear_extrude(height = bar_t + 2) notch_2d();
+    // redondeo de los cantos superior e inferior (escalones de 0,15 mm)
+    for (k = [1 : n]) {
+        t  = notch_round * k / n;                                   // distancia al inicio del redondeo
+        o  = notch_round - sqrt(notch_round * notch_round - t * t); // ensanche a esa altura
+        h  = notch_round / n;
+        for (z0 = [bar_t - notch_round + t - h, notch_round - t])   // arriba y abajo
+            translate([0, 0, z0 - (z0 < bar_t / 2 ? eps : 0)])
+                linear_extrude(height = h + eps) offset(r = o) notch_2d_inner();
+    }
+    // lo que sobresale por encima/debajo
+    translate([0, 0, bar_t]) linear_extrude(height = 1) offset(r = notch_round) notch_2d_inner();
+    translate([0, 0, -1])    linear_extrude(height = 1) offset(r = notch_round) notch_2d_inner();
+}
+
 module bracket_solid() {
     difference() {
         union() {
@@ -151,14 +192,8 @@ module bracket_solid() {
         for (s = [-1, 1])
             translate([s * (total_len / 2 - block_len / 2), 0, stem_z])
                 rotate([0, 90, 0]) cylinder(d = stem_d, h = block_len + 2, center = true);
-        // muesca en U para el cable, abierta hacia el borde y con el fondo redondeado
-        if (cable_notch)
-            translate([notch_x, notch_side * width / 2, -1])
-                hull() {
-                    translate([0, -notch_side * (notch_depth - notch_w / 2), 0])
-                        cylinder(d = notch_w, h = big);
-                    translate([-notch_w / 2, notch_side > 0 ? 0 : -1, 0]) cube([notch_w, 1, big]);
-                }
+        // muesca en U para el cable, con todas las aristas redondeadas
+        if (cable_notch) notch_cut();
     }
 }
 
