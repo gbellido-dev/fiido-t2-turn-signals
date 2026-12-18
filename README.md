@@ -15,7 +15,7 @@ luz de freno y sostiene un intermitente a cada lado.
   bloque, centrado a 9 mm de la cara libre del bloque.
 - Nervios diagonales (3,5 mm) a ambos lados de cada bloque, dejando 21 mm libres en el
   centro para la tuerca M10 del intermitente.
-- Largo total 140 mm, ancho constante 28 mm.
+- Largo total 160 mm, ancho constante 28 mm.
 - Puente pasacables en arco en el centro (hueco 14 mm de ancho × 12 mm de alto, 20 mm de
   largo, arco de 4 mm con acuerdos redondeados de 3 mm a la barra), orientado en
   el mismo eje que los agujeros de los intermitentes para recoger sus cables.
