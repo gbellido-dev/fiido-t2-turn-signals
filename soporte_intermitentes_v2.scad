@@ -39,8 +39,17 @@ bridge_in_h  = 12;     // alto libre para los cables (desde la barra hasta lo al
 bridge_wall  = 4;      // grosor del arco
 bridge_fillet = 3;     // redondeo de unión del arco con la barra
 
+/* [Muesca para cable] */
+cable_notch   = true;
+notch_x       = -20;   // posición en X del centro de la muesca (20 mm del agujero M4 de x = -40)
+notch_side    = 1;     // borde donde se abre: 1 = +Y, -1 = -Y
+notch_w       = 6;     // ancho
+notch_depth   = 8;     // profundidad desde el borde
+
 /* [Bisagra abatible impresa (print-in-place)] */
 hinge         = true;
+pin_mode      = "printed"; // "printed" = pasador impreso; "screw" = agujero pasante para tornillo M3
+screw_pin_d   = 3.2;       // agujero para el tornillo M3 en modo "screw"
 hinge_x       = 50.5;  // distancia del centro de la pieza al eje de cada bisagra
 hinge_r       = 5;     // radio de los nudillos (el eje queda a esta altura de la cama)
 pin_d         = 4.5;   // pasador impreso
@@ -59,6 +68,7 @@ m4_recess_depth = 3.5;
 
 $fn = 64;
 eps = 0.01;
+big = 200;
 
 width   = nut_clear + 2 * rib_t;        // ancho constante de la base (28 mm)
 total_h = bar_t + block_h;
@@ -141,6 +151,14 @@ module bracket_solid() {
         for (s = [-1, 1])
             translate([s * (total_len / 2 - block_len / 2), 0, stem_z])
                 rotate([0, 90, 0]) cylinder(d = stem_d, h = block_len + 2, center = true);
+        // muesca en U para el cable, abierta hacia el borde y con el fondo redondeado
+        if (cable_notch)
+            translate([notch_x, notch_side * width / 2, -1])
+                hull() {
+                    translate([0, -notch_side * (notch_depth - notch_w / 2), 0])
+                        cylinder(d = notch_w, h = big);
+                    translate([-notch_w / 2, notch_side > 0 ? 0 : -1, 0]) cube([notch_w, 1, big]);
+                }
     }
 }
 
@@ -151,7 +169,6 @@ module bracket_solid() {
 // una ranura y flexan hacia fuera para que el resalte salte de su muesca.
 hz = hinge_r;                                        // altura del eje
 cw = width - 2 * outer_knuckle - 2 * knuckle_gap;    // ancho del nudillo central (fijo)
-big = 200;
 x_block = total_len / 2 - block_len;                 // cara interior del bloque
 bump_c  = cw / 2 + knuckle_gap + detent_interf - detent_r;         // centro de la esfera del resalte (en Y)
 
@@ -175,12 +192,15 @@ module moving_right() {
             for (sy = [-1, 1])
                 translate([0, sy * (width / 2 - outer_knuckle / 2), 0])
                     axis_cyl(hinge_r, outer_knuckle);       // nudillos de los bordes
-            axis_cyl(pin_d / 2, width - 2 * eps);            // pasador
+            if (pin_mode == "printed")
+                axis_cyl(pin_d / 2, width - 2 * eps);        // pasador impreso
         }
+        if (pin_mode == "screw")
+            axis_cyl(screw_pin_d / 2, width + 2);            // agujero pasante para el M3
         // hueco para el nudillo central fijo (sin cortar el pasador)
         difference() {
             axis_cyl(hinge_r + knuckle_gap, cw + 2 * knuckle_gap);
-            axis_cyl(pin_d / 2, width);
+            if (pin_mode == "printed") axis_cyl(pin_d / 2, width);
         }
         // ranuras que liberan los brazos laterales para que hagan de muelle
         difference() {
@@ -218,7 +238,7 @@ module fixed_part() {
                 axis_cyl(hinge_r + knuckle_gap, width + 2);
                 axis_cyl(hinge_r + 1, cw);
             }
-            axis_cyl(pin_d / 2 + pin_gap, width + 2);                    // agujero del pasador
+            axis_cyl(pin_mode == "screw" ? screw_pin_d / 2 : pin_d / 2 + pin_gap, width + 2);
         }
     }
 }

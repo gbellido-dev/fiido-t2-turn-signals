@@ -9,7 +9,11 @@ luz de freno y sostiene un intermitente a cada lado.
 
 ![vista v2](img/vista_v2.png)
 
-- `soporte_intermitentes_v2.scad` / `soporte_intermitentes_v2.stl`
+- `soporte_intermitentes_v2.scad` (modelo)
+- `soporte_intermitentes_v2.stl` – bisagras con **pasador impreso** (sin montaje)
+- `soporte_intermitentes_v2_M3.stl` – bisagras con **agujero pasante de 3,2 mm** para un
+  tornillo M3 como eje (tornillo M3 × 30 mm + tuerca autoblocante). Se genera con
+  `pin_mode = "screw"`.
 - Barra de 6 mm con 2 agujeros M4 a 80 mm; bloques de 12 mm en cada extremo que
   sobresalen 18 mm (alto total 24 mm); agujero cilíndrico de Ø10 mm a lo largo de cada
   bloque, centrado a 9 mm de la cara libre del bloque.
@@ -31,6 +35,10 @@ luz de freno y sostiene un intermitente a cada lado.
   - Después de imprimir, mueve cada bisagra con la mano hasta que gire suave.
 
   ![bisagra](img/detalle_bisagra.png) ![abatido](img/abatido.png)
+- Muesca en U para cable (6 mm de ancho, 8 mm de fondo) en el borde de la barra, a 20 mm
+  del agujero M4 hacia el puente (`notch_x`, `notch_side`, `notch_depth`).
+
+  ![muesca](img/detalle_muesca.png) ![bisagra M3](img/detalle_bisagra_M3.png)
 - Agujeros M4 pasantes simples (rebaje hexagonal opcional con `m4_recess = true`).
 - Imprimir con la barra plana sobre la cama y los bloques hacia arriba. El agujero de Ø10 es horizontal:
   imprime bien como puente; si se descuelga un poco, repásalo con una broca de 10.
