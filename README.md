@@ -19,8 +19,7 @@ luz de freno y sostiene un intermitente a cada lado.
 - Puente pasacables en arco en el centro (hueco 14 mm de ancho × 12 mm de alto, 20 mm de
   largo, arco de 4 mm con acuerdos redondeados de 3 mm a la barra), orientado en
   el mismo eje que los agujeros de los intermitentes para recoger sus cables.
-- Rebaje hexagonal de 3,5 mm en los agujeros M4 (cara de los bloques) para que la
-  cabeza o tuerca M4 quede enrasada y no choque con la tuerca M10 del intermitente.
+- Agujeros M4 pasantes simples (rebaje hexagonal opcional con `m4_recess = true`).
 - Imprimir con la barra plana sobre la cama y los bloques hacia arriba. El agujero de Ø10 es horizontal:
   imprime bien como puente; si se descuelga un poco, repásalo con una broca de 10.
 

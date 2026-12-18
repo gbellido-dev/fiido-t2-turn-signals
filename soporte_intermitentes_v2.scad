@@ -40,7 +40,7 @@ bridge_wall  = 4;      // grosor del arco
 bridge_fillet = 3;     // redondeo de unión del arco con la barra
 
 /* [Cabezas/tuercas M4] */
-m4_recess       = true;  // rebaje hexagonal en la cara de los bloques para la cabeza/tuerca M4
+m4_recess       = false; // rebaje hexagonal en la cara de los bloques para la cabeza/tuerca M4
 m4_recess_af    = 7.4;   // entre caras (admite tuerca M4 y cabeza Allen de 7 mm)
 m4_recess_depth = 3.5;
 
