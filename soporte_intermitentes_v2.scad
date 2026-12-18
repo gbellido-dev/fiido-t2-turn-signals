@@ -33,10 +33,11 @@ rib_len     = 24;      // cuánto se alarga el nervio sobre la barra
 
 /* [Puente pasacables central] */
 cable_bridge = true;
-bridge_len   = 16;     // largo del puente (en el eje de la pieza)
+bridge_len   = 20;     // largo del puente (en el eje de la pieza)
 bridge_in_w  = 14;     // ancho libre para los cables
-bridge_in_h  = 10;     // alto libre para los cables (desde la barra)
-bridge_wall  = 3;      // grosor de paredes y techo
+bridge_in_h  = 12;     // alto libre para los cables (desde la barra hasta lo alto del arco)
+bridge_wall  = 4;      // grosor del arco
+bridge_fillet = 3;     // redondeo de unión del arco con la barra
 
 /* [Cabezas/tuercas M4] */
 m4_recess       = true;  // rebaje hexagonal en la cara de los bloques para la cabeza/tuerca M4
@@ -64,15 +65,36 @@ module rib(s, y0) {
     }
 }
 
-// puente en forma de U invertida; el hueco va a lo largo de la pieza (eje X),
+// puente en arco; el hueco va a lo largo de la pieza (eje X),
 // igual que los agujeros de los intermitentes
-module bridge() {
-    ow = bridge_in_w + 2 * bridge_wall;
-    oh = bar_t + bridge_in_h + bridge_wall;
+module bridge_profile() {        // perfil 2D en el plano (Y, Z)
+    r_in  = bridge_in_w / 2;
+    zc    = bar_t + bridge_in_h - r_in;   // centro del arco
+    r_out = r_in + bridge_wall;
     difference() {
-        translate([-bridge_len / 2, -ow / 2, 0]) cube([bridge_len, ow, oh]);
-        translate([-bridge_len / 2 - 1, -bridge_in_w / 2, bar_t - eps])
-            cube([bridge_len + 2, bridge_in_w, bridge_in_h]);
+        // arco exterior unido a la barra con acuerdos redondeados
+        offset(r = -bridge_fillet) offset(delta = bridge_fillet)
+            union() {
+                translate([-width / 2, 0]) square([width, bar_t]);
+                hull() {
+                    translate([-r_out, 0]) square([2 * r_out, eps]);
+                    translate([0, zc]) circle(r = r_out);
+                }
+            }
+        // hueco interior en arco
+        hull() {
+            translate([-r_in, bar_t - eps]) square([2 * r_in, eps]);
+            translate([0, zc]) circle(r = r_in);
+        }
+        // nada por debajo de la barra ni fuera del ancho
+        translate([-width, -10]) square([2 * width, 10]);
+    }
+}
+
+module bridge() {
+    intersection() {
+        rotate([90, 0, 90]) linear_extrude(height = bridge_len, center = true) bridge_profile();
+        translate([-bridge_len / 2, -width / 2, 0]) cube([bridge_len, width, total_h]);
     }
 }
 
