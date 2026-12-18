@@ -14,8 +14,10 @@ luz de freno y sostiene un intermitente a cada lado.
   sobresalen 18 mm (alto total 24 mm); agujero cilíndrico de Ø10 mm a lo largo de cada
   bloque, centrado a 9 mm de la cara libre del bloque.
 - Nervios diagonales (3,5 mm) a ambos lados de cada bloque, dejando 21 mm libres en el
-  centro para la tuerca M10 del intermitente. La barra se ensancha a 28 mm en los extremos.
-- No acotado en el croquis (ajustable): largo total `total_len` = 180 mm y ancho `width` = 18 mm.
+  centro para la tuerca M10 del intermitente.
+- Largo total 120 mm, ancho constante 28 mm.
+- Rebaje hexagonal de 3,5 mm en los agujeros M4 (cara de los bloques) para que la
+  cabeza o tuerca M4 quede enrasada y no choque con la tuerca M10 del intermitente.
 - Imprimir con la barra plana sobre la cama y los bloques hacia arriba. El agujero de Ø10 es horizontal:
   imprime bien como puente; si se descuelga un poco, repásalo con una broca de 10.
 
