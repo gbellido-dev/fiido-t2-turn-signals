@@ -5,6 +5,19 @@ luz de freno y sostiene un intermitente a cada lado.
 
 ![vista](img/vista.png)
 
+## v2 – según croquis (recomendada)
+
+![vista v2](img/vista_v2.png)
+
+- `soporte_intermitentes_v2.scad` / `soporte_intermitentes_v2.stl`
+- Barra de 6 mm con 2 agujeros M4 a 80 mm; bloques de 12 mm en cada extremo que
+  sobresalen 18 mm (alto total 24 mm); agujero de 10 mm a lo largo de cada bloque,
+  centrado a 9 mm de la cara libre del bloque.
+- No acotado en el croquis (ajustable): largo total `total_len` = 180 mm y ancho `width` = 18 mm.
+- Imprimir con la barra plana sobre la cama y los bloques hacia arriba, sin soportes.
+
+## v1 – primer diseño
+
 - `soporte_intermitentes.scad` – modelo paramétrico (OpenSCAD, usa el Customizer).
 - `soporte_intermitentes.stl` – listo para imprimir con los valores por defecto.
 
