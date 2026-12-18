@@ -7,7 +7,7 @@
 //   │blq │            │blq │  bloques de 12 mm, sobresalen 18 mm
 //   └────┘            └────┘
 //
-// Ancho constante 28 mm. Largo total 120 mm.
+// Ancho constante 28 mm. Largo total 140 mm.
 //
 // Orientación = orientación de impresión: barra plana sobre la cama (Z=0),
 // bloques hacia arriba (+Z). X = largo de la pieza (lateral de la bici).
@@ -22,7 +22,7 @@ stem_d        = 10;    // agujero cilíndrico del espárrago (diámetro)
 stem_from_bottom = 9;  // centro del agujero medido desde la cara libre del bloque
 
 /* [Medidas generales] */
-total_len = 120;       // largo total
+total_len = 140;       // largo total
 corner_r  = 2;         // redondeo de cantos verticales
 
 /* [Nervios de refuerzo] */

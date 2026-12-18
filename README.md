@@ -15,7 +15,7 @@ luz de freno y sostiene un intermitente a cada lado.
   bloque, centrado a 9 mm de la cara libre del bloque.
 - Nervios diagonales (3,5 mm) a ambos lados de cada bloque, dejando 21 mm libres en el
   centro para la tuerca M10 del intermitente.
-- Largo total 120 mm, ancho constante 28 mm.
+- Largo total 140 mm, ancho constante 28 mm.
 - Rebaje hexagonal de 3,5 mm en los agujeros M4 (cara de los bloques) para que la
   cabeza o tuerca M4 quede enrasada y no choque con la tuerca M10 del intermitente.
 - Imprimir con la barra plana sobre la cama y los bloques hacia arriba. El agujero de Ø10 es horizontal:
