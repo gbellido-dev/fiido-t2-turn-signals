@@ -32,8 +32,8 @@ cav_y     = 11;        // hueco interior en el otro sentido (cuerpo 8 + 1,5 por 
 cav_depth = 16;        // profundidad de la cápsula bajo el panel (cuerpo + patillas)
 cav_bot   = -7;        // fondo del hueco en la otra pieza (z; se refleja en la versión B)
 wall      = 2.2;
-tilt      = 25;        // inclinación de la palanca hacia el ciclista (grados)
-pan_z     = 15;        // altura del centro del panel sobre el eje del manillar
+tilt      = 15;        // inclinación de la palanca hacia el ciclista (grados); 15° = compacto y cómodo
+pan_z     = 14;        // altura del centro del panel sobre el eje del manillar (mínima sin que la palanca roce)
 pod_r     = 4;         // redondeo de la cápsula
 bar_clear = 2;         // pared mínima entre el hueco y el manillar
 

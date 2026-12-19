@@ -132,8 +132,11 @@ Archivos para imprimir:
   abajo (las cabezas quedan ocultas) y roscan en **insertos de latón termofijados** puestos en
   la pieza superior. El agujero del inserto es de Ø4,0 × 6 mm (`insert_d`, `insert_h`):
   ajústalo al diámetro que recomiende el fabricante de los tuyos.
-- La palanca está **inclinada 25° hacia el ciclista** (`tilt`) y se mueve a lo largo del manillar.
-  En la versión A está arriba; en la B, abajo, como un reflejo.
+- La palanca está **inclinada 15° hacia el ciclista** (`tilt`, con el panel a `pan_z` = 14) y se
+  mueve a lo largo del manillar. En la versión A está arriba; en la B, abajo, como un reflejo.
+  Es el punto que ocupa menos sin que la palanca, la tuerca ni la arandela rocen con la pieza:
+  no sobresale del aro del manillar ni por arriba ni por abajo, y mide unos 52 mm de delante
+  atrás en la A y 54 mm en la B. Con 25° serían 55 y 57 mm, y asoma ~1,8 mm.
 - La forma es compacta. El hueco está ajustado a un interruptor miniatura típico
   (cuerpo 13 × 8 × 10 mm): 15 × 11 mm de sección, con paredes de 2,2 mm. La cápsula se acerca
   al manillar todo lo que permiten 2 mm de pared (`bar_clear`). Las orejetas de los tornillos
@@ -142,6 +145,6 @@ Archivos para imprimir:
   deslizándolo a lo largo de su eje.
 - Salida del cable: en la versión A, por abajo. En la B, por el lateral (`cable_side` = +1/−1).
 - Las dos piezas se imprimen apoyadas en la cara de corte. El panel inclinado queda en
-  voladizo a 25°, así que no necesita soportes.
+  voladizo a 15°, así que no necesita soportes.
 
 ![A imprimir](img/interruptor_v2A_imprimir.png)
