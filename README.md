@@ -113,3 +113,24 @@ Montaje: suelda los 3 cables, pasa el cable por el agujero delantero y mete el i
 desde dentro por el panel trasero. Pon la tuerca interior y la exterior y gíralo para que la
 palanca se mueva a lo largo del manillar. Por último, cierra las dos piezas sobre el manillar
 con los tornillos. Si la arandela tiene una pestaña, dóblala o córtala.
+
+### Mando v2: corte horizontal, insertos de latón y forma redondeada (`interruptor_manillar_v2.scad`)
+
+![v2 lado ciclista](img/interruptor_v2_ciclista.png) ![v2 perfil](img/interruptor_v2_perfil.png)
+
+- Se parte **en horizontal**, por el eje del manillar:
+  - `interruptor_v2_superior.stl`: medio aro y techo con el agujero del interruptor.
+  - `interruptor_v2_inferior.stl`: medio aro, fondo de la caja y salida del cable por abajo, escondida.
+- Lleva **2 tornillos M3 × 12** verticales, uno delante y otro detrás del manillar. Entran por
+  abajo (las cabezas quedan ocultas) y roscan en **insertos de latón termofijados** puestos en
+  la pieza superior. El agujero del inserto es de Ø4,0 × 6 mm (`insert_d`, `insert_h`):
+  ajústalo al diámetro que recomiende el fabricante de los tuyos.
+- La forma es redondeada: el aro y la cápsula del interruptor se funden en una sola silueta,
+  con los cantos redondeados a R4.
+- La cápsula va pegada detrás del manillar (lado del ciclista), con el techo a ras de la parte
+  de arriba del aro. La palanca sale hacia arriba, a la altura del pulgar, y se mueve a lo largo
+  del manillar.
+- Las dos piezas se imprimen apoyadas en la cara de corte, sin soportes. El techo del hueco
+  (17 mm) se hace como puente.
+
+![v2 imprimir](img/interruptor_v2_imprimir.png)
