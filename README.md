@@ -16,6 +16,10 @@ luz de freno y sostiene un intermitente a cada lado.
   `pin_mode = "screw"`.
 - `soporte_intermitentes_v2_varilla2.stl` – bisagras con **agujero pasante de 2,2 mm** para
   una varilla metálica de 2 mm como eje (`pin_mode = "screw"`, `screw_pin_d = 2.2`).
+- `soporte_intermitentes_v2_sin_bisagra.stl` – **sin bisagra**, una sola pieza rígida, con los
+  nervios de 17,5 mm (`hinge = false`).
+
+  ![sin bisagra](img/vista_sin_bisagra.png)
 - Barra de 6 mm con 2 agujeros M4 a 80 mm; bloques de 12 mm en cada extremo que
   sobresalen 18 mm (alto total 24 mm); agujero cilíndrico de Ø10 mm a lo largo de cada
   bloque, centrado a 9 mm de la cara libre del bloque.
