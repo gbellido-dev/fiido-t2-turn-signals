@@ -23,7 +23,9 @@ stem_from_bottom = 9;  // centro del agujero medido desde la cara libre del bloq
 
 /* [Medidas generales] */
 total_len = 160;       // largo total
-corner_r  = 2;         // redondeo de cantos verticales
+corner_r  = 2;         // redondeo de cantos verticales (sin soft_edges)
+soft_edges = true;     // redondea todo el contorno exterior (aristas de los extremos, bloques y barra)
+soft_r     = 4;        // radio de ese redondeo
 
 /* [Nervios de refuerzo] */
 ribs        = true;
@@ -164,10 +166,28 @@ module notch_cut() {
     translate([0, 0, -1])    linear_extrude(height = 1) offset(r = notch_round) notch_2d_inner();
 }
 
+// envolvente redondeada: caja total_len x width x total_h con todas las aristas a soft_r
+module soft_envelope(h) {
+    hull() for (sx = [-1, 1], sy = [-1, 1], sz = [0, 1])
+        translate([sx * (total_len / 2 - soft_r), sy * (width / 2 - soft_r),
+                   sz == 0 ? soft_r : h - soft_r])
+            sphere(r = soft_r, $fn = 48);
+}
+
 module bracket_solid() {
     difference() {
+        intersection() {
         union() {
-            rounded_box(total_len, width, bar_t, corner_r);
+            if (soft_edges)
+                // barra con cantos inferiores redondeados y superiores suavizados
+                intersection() {
+                    hull() for (sx = [-1, 1], sy = [-1, 1])
+                        translate([sx * (total_len / 2 - soft_r), sy * (width / 2 - soft_r), soft_r])
+                            sphere(r = soft_r, $fn = 48);
+                    translate([-total_len, -width, 0]) cube([2 * total_len, 2 * width, bar_t]);
+                }
+            else
+                rounded_box(total_len, width, bar_t, corner_r);
             if (cable_bridge) bridge();
             for (s = [-1, 1]) {
                 // bloque extremo
@@ -180,6 +200,9 @@ module bracket_solid() {
                     for (sy = [-1, 1])
                         rib(s, sy > 0 ? nut_clear / 2 : -nut_clear / 2 - rib_t);
             }
+        }
+        if (soft_edges) soft_envelope(total_h);
+        else translate([-big, -big, -1]) cube([2 * big, 2 * big, big]);
         }
         // agujeros M4 (+ rebaje para que la cabeza/tuerca no choque con la tuerca M10)
         for (s = [-1, 1]) {

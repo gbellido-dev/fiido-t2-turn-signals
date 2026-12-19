@@ -47,6 +47,9 @@ luz de freno y sostiene un intermitente a cada lado.
   del agujero M4 hacia el puente (`notch_x`, `notch_side`, `notch_depth`).
 
   ![muesca](img/detalle_muesca.png) ![bisagra M3](img/detalle_bisagra_M3.png)
+- Contorno suavizado (`soft_edges = true`, `soft_r = 4`): todas las aristas exteriores de la
+  barra, los extremos y los bloques llevan redondeo R4, para que lo que sobresale de la luz
+  de freno no quede tan cuadrado. La cara de apoyo del intermitente y la cara plana siguen planas.
 - Agujeros M4 pasantes simples (rebaje hexagonal opcional con `m4_recess = true`).
 - Imprimir con la barra plana sobre la cama y los bloques hacia arriba. El agujero de Ø10 es horizontal:
   imprime bien como puente; si se descuelga un poco, repásalo con una broca de 10.
