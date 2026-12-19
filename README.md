@@ -127,10 +127,13 @@ con los tornillos. Si la arandela tiene una pestaña, dóblala o córtala.
   ajústalo al diámetro que recomiende el fabricante de los tuyos.
 - La forma es redondeada: el aro y la cápsula del interruptor se funden en una sola silueta,
   con los cantos redondeados a R4.
-- La cápsula va pegada detrás del manillar (lado del ciclista), con el techo a ras de la parte
-  de arriba del aro. La palanca sale hacia arriba, a la altura del pulgar, y se mueve a lo largo
-  del manillar.
-- Las dos piezas se imprimen apoyadas en la cara de corte, sin soportes. El techo del hueco
-  (17 mm) se hace como puente.
+- La cápsula va detrás del manillar (lado del ciclista). La palanca está **inclinada 25° hacia
+  el ciclista** (`tilt`), y el panel inclinado redondea la parte de atrás de la cápsula.
+  La palanca se mueve a lo largo del manillar.
+- El hueco del interruptor sigue el eje inclinado y está abierto por abajo en la pieza
+  superior. El interruptor entra deslizándolo a lo largo de su eje.
+- El tornillo trasero va bajo la parte de atrás de la cápsula (`rear_y`).
+- Las dos piezas se imprimen apoyadas en la cara de corte. El panel inclinado queda en
+  voladizo a 25°, así que no necesita soportes.
 
 ![v2 imprimir](img/interruptor_v2_imprimir.png)
