@@ -2,14 +2,16 @@
 // - Corte HORIZONTAL por el eje del manillar: pieza superior + pieza inferior.
 // - 2 tornillos M3 verticales que roscan en insertos de latón (termofijados)
 //   puestos en la pieza superior; las cabezas quedan escondidas por debajo.
-// - Forma redondeada: el aro y la cápsula del interruptor se funden en una
-//   sola silueta suave (hull), sin aristas vivas.
+// - Forma compacta y redondeada: el aro, la cápsula del interruptor y las
+//   orejetas de los tornillos se funden en una sola silueta suave (hull).
 // - Interruptor de palanca miniatura ON-OFF-ON detrás del manillar (lado del
-//   ciclista), con la palanca inclinada 25° hacia el ciclista (parámetro tilt).
+//   ciclista), con la palanca inclinada 'tilt' grados hacia el ciclista.
+//   version = "A": palanca hacia arriba.  version = "B": reflejo, palanca hacia abajo.
 //
 // Ejes (montado): X = a lo largo del manillar, Y = hacia delante (-Y = ciclista), Z = arriba.
 
 /* [Qué generar] */
+version = "A";         // "A" palanca arriba, "B" palanca abajo
 part = "montado";      // "montado", "imprimir", "superior", "inferior"
 show_switch = true;
 
@@ -21,45 +23,64 @@ split_gap = 0.8;       // hueco entre piezas para que aprieten
 round_r   = 4;         // redondeo general
 
 /* [Interruptor] */
-bush_d  = 6.6;         // casquillo 1/4"-40 (6,35) o M6
-panel_t = 3;           // espesor del techo donde se atornilla el interruptor
-cav_x   = 17;          // hueco interior (cuerpo ~13 mm a lo largo del manillar)
-cav_y   = 15;          // hueco interior (cuerpo ~8 mm)
-cav_depth = 18;        // profundidad bajo el panel: cuerpo + patillas + soldaduras
-cav_bot = -8;          // fondo del hueco (z) en la pieza inferior
-wall    = 2.5;
-tilt    = 25;          // inclinación de la palanca hacia el ciclista (grados)
-pan_y   = -31;         // centro del panel: distancia detrás del eje del manillar
-pan_z   = 15;          // centro del panel: altura sobre el eje del manillar
-pod_r   = 3.5;         // redondeo de la cápsula
+// Interruptor miniatura típico (MTS-103 y similares): cuerpo 13 x 8 x 10 mm,
+// patillas ~5 mm, casquillo 1/4"-40 (6,35 mm) o M6 de ~9 mm de rosca.
+bush_d    = 6.6;       // agujero del casquillo
+panel_t   = 3;         // espesor del panel donde se atornilla
+cav_x     = 15;        // hueco interior a lo largo del manillar (cuerpo 13 + 1 por lado)
+cav_y     = 11;        // hueco interior en el otro sentido (cuerpo 8 + 1,5 por lado)
+cav_depth = 16;        // profundidad de la cápsula bajo el panel (cuerpo + patillas)
+cav_bot   = -7;        // fondo del hueco en la otra pieza (z; se refleja en la versión B)
+wall      = 2.2;
+tilt      = 25;        // inclinación de la palanca hacia el ciclista (grados)
+pan_z     = 15;        // altura del centro del panel sobre el eje del manillar
+pod_r     = 4;         // redondeo de la cápsula
+bar_clear = 2;         // pared mínima entre el hueco y el manillar
 
 /* [Cable] */
-cable_d = 5;           // salida por abajo, escondida
+cable_d = 5;           // A: sale por abajo.  B: sale por el lateral (cable_side)
+cable_side = 1;        // B: +1 / -1, lado del manillar por el que sale
 
 /* [Tornillos M3 + insertos] */
 screw_d   = 3.4;
-head_d    = 6.2;
-head_z    = -6.5;      // apoyo de la cabeza: con M3x12 rosca ~5 mm en el inserto
+head_d    = 6.0;       // cabeza Allen M3 = 5,5
+head_z    = -6.0;      // apoyo de la cabeza: con M3x12 rosca ~5,5 mm en el inserto
 insert_d  = 4.0;       // agujero para el inserto (mira el diámetro recomendado del tuyo)
 insert_h  = 6.0;       // profundidad del agujero del inserto
-rear_y    = -39.5;     // tornillo trasero, bajo la parte de atrás de la cápsula
 
 $fn = 64;
 big = 200;
 
-R      = bar_d / 2;
-Ro     = R + ring_wall;
-scr_y  = R + insert_d / 2 + 1.7;            // tornillo delantero (delante del manillar)
-pod_x  = cav_x + 2 * wall;
-bot_z  = cav_bot - wall;
-pod_h  = cav_y / 2 + wall;                  // media anchura de la cápsula (local)
+f   = version == "B" ? -1 : 1;
+R   = bar_d / 2;
+Ro  = R + ring_wall;
+s   = sin(tilt);
+c   = cos(tilt);
+h   = cav_y / 2;
+pod_x = cav_x + 2 * wall;
+pod_h = h + wall;
+bot_z = cav_bot - wall;
+
+// centro del panel: lo más cerca del manillar que permite bar_clear
+pan_y = -(R + bar_clear + s * (pan_z + h * s)) / c - h * c;
+
+// (versión A, sin reflejar) y de las caras trasera/delantera del hueco a la altura z
+function y_rear(z)  = pan_y - h * c + (pan_z - h * s - z) / c * s;
+function y_front(z) = pan_y + h * c + (pan_z + h * s - z) / c * s;
+
+scr_y  = R + insert_d / 2 + 1.2;                  // tornillo delantero, pegado al aro
+cl     = 1.2;
+rear_y = f > 0
+    ? min(y_rear(insert_h + split_gap / 2) - insert_d / 2 - cl, y_rear(head_z) - head_d / 2 - cl)
+    : min(y_rear(-split_gap / 2) - insert_d / 2 - cl, pan_y - h * c + panel_t * s - head_d / 2 - cl);
+cab_y  = pan_y + (pan_z - cav_bot) * tan(tilt);
+
+// refleja en Z para la versión B
+module flipz() { mirror([0, 0, f < 0 ? 1 : 0]) children(); }
 
 // marco del interruptor: origen en el centro de la cara exterior del panel,
-// eje +Z local = eje de la palanca, inclinado 'tilt' grados hacia el ciclista
-module sw_frame() { translate([0, pan_y, pan_z]) rotate([tilt, 0, 0]) children(); }
-
-// eje del interruptor a la altura del fondo del hueco (para la salida de cable)
-cab_y  = pan_y + (pan_z - cav_bot) * tan(tilt);
+// eje +Z local = eje de la palanca
+module sw_frame() { flipz() translate([0, pan_y, pan_z]) rotate([tilt, 0, 0]) children(); }
 
 module rbox(p0, p1, r) {
     hull() for (x = [p0[0] + r, p1[0] - r], y = [p0[1] + r, p1[1] - r], z = [p0[2] + r, p1[2] - r])
@@ -73,8 +94,12 @@ module ring() {
             rotate_extrude($fn = 96) translate([Ro - round_r, 0]) circle(r = round_r, $fn = 32);
 }
 
-module boss(y) {   // orejeta de un tornillo
-    rbox([-ring_w / 2 + 1, y - 4.5, head_z - 3], [ring_w / 2 - 1, y + 4.5, insert_h + 3], round_r);
+// orejeta de un tornillo: elipsoide alargado (sin aristas), desplazado 'yoff'
+// hacia la cápsula/aro para que por fuera quede bien redondeado
+module boss(y, ry, yoff) {
+    zc = 0.5; rz = 11.5;
+    hull() for (sx = [-1, 1])
+        translate([sx * (ring_w / 2 - ry), y + yoff, zc]) scale([1, 1, rz / ry]) sphere(r = ry, $fn = 32);
 }
 
 module shell() {
@@ -82,18 +107,18 @@ module shell() {
         ring();
         // cápsula inclinada del interruptor
         sw_frame() rbox([-pod_x / 2, -pod_h, -(panel_t + cav_depth + wall)], [pod_x / 2, pod_h, 0], pod_r);
-        // fondo de la caja (pieza inferior)
-        rbox([-pod_x / 2, pan_y - 2, bot_z], [pod_x / 2, cab_y + cav_y / 2 + wall, 1], round_r);
-        boss(scr_y);
-        boss(rear_y);
+        // fondo de la caja, en la otra pieza
+        flipz() rbox([-pod_x / 2, y_rear(0) - wall, bot_z], [pod_x / 2, y_front(cav_bot) + wall, 1], pod_r);
+        boss(scr_y, 5.0, -1);
+        boss(rear_y, 5.3, 1);
     }
 }
 
 module cavity() {
     intersection() {
-        // prisma a lo largo del eje, abierto hacia abajo para meter el interruptor
+        // prisma a lo largo del eje, abierto hacia el corte para meter el interruptor
         sw_frame() translate([-cav_x / 2, -cav_y / 2, -panel_t - 60]) cube([cav_x, cav_y, 60]);
-        translate([-big / 2, -big / 2, cav_bot]) cube(big);
+        flipz() translate([-big / 2, -big / 2, cav_bot]) cube(big);
     }
 }
 
@@ -104,8 +129,9 @@ module mando() {
         cavity();
         // casquillo
         sw_frame() translate([0, 0, -panel_t - 1]) cylinder(d = bush_d, h = panel_t + 2);
-        // cable por abajo
-        translate([0, cab_y, bot_z - 5]) cylinder(d = cable_d, h = 10);
+        // salida de cable
+        if (f > 0) translate([0, cab_y, bot_z - 5]) cylinder(d = cable_d, h = 10);
+        else translate([0, cab_y, -cav_bot - cable_d / 2 - 0.5]) rotate([0, cable_side * 90, 0]) cylinder(d = cable_d, h = big);
         // tornillos: pasante abajo + cabeza escondida, inserto arriba
         for (y = [scr_y, rear_y]) translate([0, y, 0]) {
             translate([0, 0, -big / 2]) cylinder(d = screw_d, h = big / 2);
@@ -144,7 +170,7 @@ if (part == "montado") {
     translate([0, 0, -split_gap / 2]) half(1);
 } else if (part == "inferior") {
     rotate([180, 0, 0]) translate([0, 0, split_gap / 2]) half(-1);
-} else {   // las dos apoyadas en la cara de corte
+} else if (part == "imprimir") {   // las dos apoyadas en la cara de corte
     translate([-20, 0, 0]) translate([0, 0, -split_gap / 2]) half(1);
     translate([ 20, 0, 0]) rotate([180, 0, 0]) translate([0, 0, split_gap / 2]) half(-1);
 }

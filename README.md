@@ -116,24 +116,32 @@ con los tornillos. Si la arandela tiene una pestaña, dóblala o córtala.
 
 ### Mando v2: corte horizontal, insertos de latón y forma redondeada (`interruptor_manillar_v2.scad`)
 
-![v2 lado ciclista](img/interruptor_v2_ciclista.png) ![v2 perfil](img/interruptor_v2_perfil.png)
+Hay dos versiones, que se eligen con el parámetro `version`:
 
-- Se parte **en horizontal**, por el eje del manillar:
-  - `interruptor_v2_superior.stl`: medio aro y techo con el agujero del interruptor.
-  - `interruptor_v2_inferior.stl`: medio aro, fondo de la caja y salida del cable por abajo, escondida.
+| Versión A: palanca hacia arriba | Versión B: palanca hacia abajo (reflejo) |
+|---|---|
+| ![A](img/interruptor_v2A_perfil.png) | ![B](img/interruptor_v2B_perfil.png) |
+| ![A ciclista](img/interruptor_v2A_ciclista.png) | ![B ciclista](img/interruptor_v2B_ciclista.png) |
+
+Archivos para imprimir:
+- Versión A: `interruptor_v2A_superior.stl` + `interruptor_v2A_inferior.stl`
+- Versión B: `interruptor_v2B_superior.stl` + `interruptor_v2B_inferior.stl`
+
+- Se parte **en horizontal**, por el eje del manillar.
 - Lleva **2 tornillos M3 × 12** verticales, uno delante y otro detrás del manillar. Entran por
   abajo (las cabezas quedan ocultas) y roscan en **insertos de latón termofijados** puestos en
   la pieza superior. El agujero del inserto es de Ø4,0 × 6 mm (`insert_d`, `insert_h`):
   ajústalo al diámetro que recomiende el fabricante de los tuyos.
-- La forma es redondeada: el aro y la cápsula del interruptor se funden en una sola silueta,
-  con los cantos redondeados a R4.
-- La cápsula va detrás del manillar (lado del ciclista). La palanca está **inclinada 25° hacia
-  el ciclista** (`tilt`), y el panel inclinado redondea la parte de atrás de la cápsula.
-  La palanca se mueve a lo largo del manillar.
-- El hueco del interruptor sigue el eje inclinado y está abierto por abajo en la pieza
-  superior. El interruptor entra deslizándolo a lo largo de su eje.
-- El tornillo trasero va bajo la parte de atrás de la cápsula (`rear_y`).
+- La palanca está **inclinada 25° hacia el ciclista** (`tilt`) y se mueve a lo largo del manillar.
+  En la versión A está arriba; en la B, abajo, como un reflejo.
+- La forma es compacta. El hueco está ajustado a un interruptor miniatura típico
+  (cuerpo 13 × 8 × 10 mm): 15 × 11 mm de sección, con paredes de 2,2 mm. La cápsula se acerca
+  al manillar todo lo que permiten 2 mm de pared (`bar_clear`). Las orejetas de los tornillos
+  son elipsoides, así que la parte trasera de abajo y el frente quedan redondeados, sin pico.
+- El hueco sigue el eje inclinado y está abierto hacia el corte. El interruptor entra
+  deslizándolo a lo largo de su eje.
+- Salida del cable: en la versión A, por abajo. En la B, por el lateral (`cable_side` = +1/−1).
 - Las dos piezas se imprimen apoyadas en la cara de corte. El panel inclinado queda en
   voladizo a 25°, así que no necesita soportes.
 
-![v2 imprimir](img/interruptor_v2_imprimir.png)
+![A imprimir](img/interruptor_v2A_imprimir.png)
