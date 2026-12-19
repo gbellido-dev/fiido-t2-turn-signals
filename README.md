@@ -75,3 +75,12 @@ luz de freno y sostiene un intermitente a cada lado.
 ## Impresión
 PETG o ASA (exterior, sol y vibración), placa plana sobre la cama, sin soportes,
 4 perímetros, 40 % de relleno.
+
+## Montaje de comprobación con la luz de freno
+
+`montaje_luz.scad`: la versión sin bisagra (140 mm) con la luz de freno encarada entre los
+bloques. El contorno de la luz está sacado de la foto trasera y escalado a 110 mm de ancho
+(sale ~34 mm de alto); el fondo (~30 mm) es aproximado.
+
+![planta](img/montaje_luz_planta.png)
+![3D](img/montaje_luz_3d.png)
