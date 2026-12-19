@@ -88,3 +88,28 @@ con la luz. El contorno de la luz está sacado de la foto trasera y escalado a 1
 
 ![planta](img/montaje_luz_planta.png)
 ![3D](img/montaje_luz_3d.png)
+
+## Mando de intermitentes para el manillar (`interruptor_manillar.scad`)
+
+Caja con abrazadera al manillar para un interruptor de palanca miniatura **ON-OFF-ON**
+(3 patillas, casquillo roscado 1/4"-40 o M6). La palanca mira hacia el ciclista y se
+mueve a lo largo del manillar: izquierda, centro (apagado) y derecha.
+
+![lado ciclista](img/interruptor_ciclista.png) ![lado delantero](img/interruptor_delante.png)
+
+- Dos piezas partidas por un plano vertical que pasa por el eje del manillar:
+  - `interruptor_trasera.stl`: lleva el panel con el agujero de 6,6 mm del interruptor.
+  - `interruptor_delantera.stl`: lleva la salida del cable (Ø5 mm, `cable_d`).
+- Se unen con **2 tornillos M3 × 30 mm**, uno por encima del manillar (bajo la caja) y
+  otro por debajo. La cabeza va avellanada en la pieza trasera y la tuerca encastrada en la
+  delantera. Hay 0,8 mm de hueco entre las piezas para que aprieten el manillar.
+- Hueco interior de 17 × 14 × 26 mm para el cuerpo (~13 × 8 × 10 mm), las patillas y las soldaduras.
+- Manillar de 22,2 mm por defecto (`bar_d`). **Mídelo** en el sitio donde lo vayas a poner.
+- Cada pieza se imprime apoyada en su cara de corte, sin soportes.
+
+![para imprimir](img/interruptor_imprimir.png)
+
+Montaje: suelda los 3 cables, pasa el cable por el agujero delantero y mete el interruptor
+desde dentro por el panel trasero. Pon la tuerca interior y la exterior y gíralo para que la
+palanca se mueva a lo largo del manillar. Por último, cierra las dos piezas sobre el manillar
+con los tornillos. Si la arandela tiene una pestaña, dóblala o córtala.
