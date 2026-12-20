@@ -45,10 +45,12 @@ luz de freno y sostiene un intermitente a cada lado.
 - Muesca en U para cable (6 mm de ancho, 5 mm de fondo, aristas redondeadas R1,5 para no
   dañar el cable) en el borde de la barra, a 25 mm del agujero M4 hacia el puente, justo
   donde sale el cable de la luz (`notch_x`, `notch_side`, `notch_depth`).
-- Agujeros M4 de 4,2 mm, con un rebaje redondo de Ø8 mm alrededor que deja solo 2,6 mm de
-  grosor, para que los tornillos lleguen mejor a la tuerca (`m4_spot_d`, `m4_spot_t`).
-  Por defecto está en la cara plana, la que apoya en la luz. Con `m4_spot_side = "bloques"`
-  pasa a la cara de los bloques.
+- Agujeros de 5,2 mm para los tornillos de la luz, con un rebaje en la cara de los bloques
+  (lado del chasis). El fondo es plano, de Ø10 mm, y deja 2,6 mm de grosor; la pared sube en
+  cuesta a 45° hasta la superficie, sin escalón a 90° (`m4_spot_d`, `m4_spot_t`,
+  `m4_spot_angle`, `m4_spot_side`).
+
+  ![rebaje](img/detalle_rebaje_M4.png)
 
   ![muesca](img/detalle_muesca.png) ![bisagra M3](img/detalle_bisagra_M3.png)
 - Contorno suavizado (`soft_edges = true`, `soft_r = 4`): todas las aristas exteriores de la

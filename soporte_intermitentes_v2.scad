@@ -14,7 +14,7 @@
 
 /* [Medidas del croquis] */
 screw_spacing = 80;    // entre agujeros M4
-screw_d       = 4.2;   // agujero M4 (4 mm nominal + holgura)
+screw_d       = 5.2;   // agujero para los tornillos de la luz (80 mm entre ejes)
 bar_t         = 6;     // grosor de la barra
 block_len     = 12;    // largo de cada bloque extremo
 block_h       = 18;    // cuánto sobresale el bloque de la barra (total 6+18 = 24)
@@ -66,9 +66,10 @@ detent_gap    = 0.25;  // holgura de impresión alrededor del resalte
 
 /* [Cabezas/tuercas M4] */
 m4_spot         = true;  // rebaje redondo alrededor de los M4 para acortar el apriete
-m4_spot_d       = 8;     // diámetro del rebaje
+m4_spot_d       = 10;    // diámetro del fondo plano del rebaje
+m4_spot_angle   = 45;    // inclinación de la pared del rebaje (90 = pared recta)
 m4_spot_t       = 2.6;   // grosor que queda en el rebaje
-m4_spot_side    = "luz"; // "luz" = cara plana (la que apoya en la luz), "bloques" = cara de los bloques
+m4_spot_side    = "bloques"; // "bloques" = cara de los bloques (lado del chasis), "luz" = cara plana
 m4_recess       = false; // rebaje hexagonal en la cara de los bloques para la cabeza/tuerca M4
 m4_recess_af    = 7.4;   // entre caras (admite tuerca M4 y cabeza Allen de 7 mm)
 m4_recess_depth = 3.5;
@@ -211,9 +212,15 @@ module bracket_solid() {
         // agujeros M4 (+ rebaje para que la cabeza/tuerca no choque con la tuerca M10)
         for (s = [-1, 1]) {
             translate([s * screw_spacing / 2, 0, -1]) cylinder(d = screw_d, h = bar_t + 2);
-            if (m4_spot)
-                translate([s * screw_spacing / 2, 0, m4_spot_side == "luz" ? -1 : m4_spot_t])
-                    cylinder(d = m4_spot_d, h = bar_t - m4_spot_t + 1);
+            if (m4_spot) {
+                dep = bar_t - m4_spot_t;                          // profundidad del rebaje
+                d2  = m4_spot_d + 2 * dep / tan(m4_spot_angle);    // diámetro en la superficie
+                translate([s * screw_spacing / 2, 0, 0])
+                    if (m4_spot_side == "luz")
+                        translate([0, 0, -eps]) cylinder(d1 = d2, d2 = m4_spot_d, h = dep + eps);
+                    else
+                        translate([0, 0, m4_spot_t]) cylinder(d1 = m4_spot_d, d2 = d2, h = dep + eps);
+            }
             if (m4_recess)
                 translate([s * screw_spacing / 2, 0, bar_t - m4_recess_depth])
                     cylinder(d = m4_recess_af / cos(30), h = m4_recess_depth + 1, $fn = 6);
