@@ -215,11 +215,16 @@ module bracket_solid() {
             if (m4_spot) {
                 dep = bar_t - m4_spot_t;                          // profundidad del rebaje
                 d2  = m4_spot_d + 2 * dep / tan(m4_spot_angle);    // diámetro en la superficie
-                translate([s * screw_spacing / 2, 0, 0])
-                    if (m4_spot_side == "luz")
-                        translate([0, 0, -eps]) cylinder(d1 = d2, d2 = m4_spot_d, h = dep + eps);
-                    else
-                        translate([0, 0, m4_spot_t]) cylinder(d1 = m4_spot_d, d2 = d2, h = dep + eps);
+                // recortado para que la cuesta no se coma la base del bloque
+                intersection() {
+                    translate([s * screw_spacing / 2, 0, 0])
+                        if (m4_spot_side == "luz")
+                            translate([0, 0, -eps]) cylinder(d1 = d2, d2 = m4_spot_d, h = dep + eps);
+                        else
+                            translate([0, 0, m4_spot_t]) cylinder(d1 = m4_spot_d, d2 = d2, h = dep + eps);
+                    translate([-(total_len / 2 - block_len), -big / 2, -1])
+                        cube([total_len - 2 * block_len, big, big]);
+                }
             }
             if (m4_recess)
                 translate([s * screw_spacing / 2, 0, bar_t - m4_recess_depth])

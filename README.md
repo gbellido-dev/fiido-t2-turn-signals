@@ -17,8 +17,8 @@ luz de freno y sostiene un intermitente a cada lado.
 - `soporte_intermitentes_v2_varilla2.stl` – bisagras con **agujero pasante de 2,2 mm** para
   una varilla metálica de 2 mm como eje (`pin_mode = "screw"`, `screw_pin_d = 2.2`).
 - `soporte_intermitentes_v2_sin_bisagra.stl` – **sin bisagra**, una sola pieza rígida, con los
-  nervios de 23,5 mm, que pasan junto a los agujeros de los tornillos. Más corta: **140 mm** (agujeros M4 a 30 mm del borde), 116 mm libres
-  entre bloques. Se genera con `-D hinge=false -D total_len=140`.
+  nervios de 23,5 mm, que pasan junto a los agujeros de los tornillos. Más corta: **120 mm** (agujeros a 20 mm del borde), 96 mm libres
+  entre bloques. Se genera con `-D hinge=false -D total_len=120`.
 
   ![sin bisagra](img/vista_sin_bisagra.png)
 - Barra de 6 mm con 2 agujeros M4 a 80 mm; bloques de 12 mm en cada extremo que
@@ -87,7 +87,7 @@ PETG o ASA (exterior, sol y vibración), placa plana sobre la cama, sin soportes
 
 ## Montaje de comprobación con la luz de freno
 
-`montaje_luz.scad`: la versión sin bisagra (140 mm) con la luz de freno atornillada contra la
+`montaje_luz.scad`: la versión sin bisagra (120 mm) con la luz de freno atornillada contra la
 **cara plana** (opción elegida); bloques, nervios y puente miran hacia la bici. Sin choques
 con la luz. El contorno de la luz está sacado de la foto trasera y escalado a 110 mm de ancho
 (sale ~34 mm de alto); el fondo (~30 mm) es aproximado.
