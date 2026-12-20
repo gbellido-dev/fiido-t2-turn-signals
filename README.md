@@ -42,9 +42,13 @@ luz de freno y sostiene un intermitente a cada lado.
   - Después de imprimir, mueve cada bisagra con la mano hasta que gire suave.
 
   ![bisagra](img/detalle_bisagra.png) ![abatido](img/abatido.png)
-- Muesca en U para cable (6 mm de ancho, 8 mm de fondo, aristas redondeadas R1,5 para no
-  dañar el cable) en el borde de la barra, a 20 mm
-  del agujero M4 hacia el puente (`notch_x`, `notch_side`, `notch_depth`).
+- Muesca en U para cable (6 mm de ancho, 5 mm de fondo, aristas redondeadas R1,5 para no
+  dañar el cable) en el borde de la barra, a 25 mm del agujero M4 hacia el puente, justo
+  donde sale el cable de la luz (`notch_x`, `notch_side`, `notch_depth`).
+- Agujeros M4 de 4,2 mm, con un rebaje redondo de Ø8 mm alrededor que deja solo 2,6 mm de
+  grosor, para que los tornillos lleguen mejor a la tuerca (`m4_spot_d`, `m4_spot_t`).
+  Por defecto está en la cara plana, la que apoya en la luz. Con `m4_spot_side = "bloques"`
+  pasa a la cara de los bloques.
 
   ![muesca](img/detalle_muesca.png) ![bisagra M3](img/detalle_bisagra_M3.png)
 - Contorno suavizado (`soft_edges = true`, `soft_r = 4`): todas las aristas exteriores de la
