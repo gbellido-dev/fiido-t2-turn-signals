@@ -31,7 +31,7 @@ soft_r     = 4;        // radio de ese redondeo
 ribs        = true;
 nut_clear   = 21;      // hueco libre entre nervios para la tuerca M10 (19,6 mm entre vértices)
 rib_t       = 3.5;     // grosor de cada nervio
-rib_len     = 17.5;    // largo del nervio si no hay bisagra (con bisagra llega hasta su eje)
+rib_len     = 23.5;    // largo del nervio si no hay bisagra (con bisagra llega hasta su eje)
 
 /* [Puente pasacables central] */
 cable_bridge = true;
