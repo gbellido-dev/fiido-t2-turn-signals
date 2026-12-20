@@ -5,7 +5,7 @@
 include <soporte_intermitentes_v2.scad>
 // versión sin bisagra de 140 mm (sobrescribe los valores del archivo incluido)
 hinge = false;
-total_len = 120;
+total_len = 130;
 
 light_depth = 30;   // fondo aproximado de la luz (foto lateral)
 
