@@ -2,7 +2,7 @@
 S = 12.0  # px por mm
 cav_x, cav_y, cav_len, panel_t, plug_len, wall, bush_d = 14, 9, 18, 3, 4, 3.2, 6.6
 pod_w = 24; pod_h2 = cav_y + 2*wall; L = panel_t + cav_len + plug_len
-plug_tol, plug_fl, cable_d = 0.15, 2, 5
+plug_tol, cable_d, plug_end, lip_len, lip_w = 0.15, 5, 1.6, 3, 1.2
 o = []
 def P(x): return x*S
 def line(x1,y1,x2,y2,cls="v"): o.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" class="{cls}"/>')
@@ -83,21 +83,36 @@ text(ox3+P(pod_w)+15, oy3+P(pod_h2/2), "← interruptor 13 × 8", "r", "start")
 
 # ---- Tapón ----
 ox4, oy4 = 1180, 200
-text(ox4-40, oy4-100, "4 · TAPÓN (planta y alzado)", "h", "start")
-pw, ph = cav_x-2*plug_tol, cav_y-2*plug_tol
-fw, fh = cav_x+3, pod_h2-1
-rect(ox4,oy4,P(fw),P(fh),"v",P(1)); rect(ox4+P((fw-pw)/2),oy4+P((fh-ph)/2),P(pw),P(ph),"v")
-rect(ox4+P((fw-pw)/2+1.35),oy4+P((fh-ph)/2+1.35),P(pw-2.7),P(ph-2.7),"hid")
-circ(ox4+P(fw/2),oy4+P(fh/2),P(cable_d))
-dimh(ox4,ox4+P(fw),oy4-25,oy4); dimv(oy4,oy4+P(fh),ox4-25,ox4)
-dimh(ox4+P((fw-pw)/2),ox4+P((fw+pw)/2),oy4+P(fh)+30,oy4+P((fh+ph)/2))
-text(ox4+P(fw/2), oy4+P(fh)+75, f"Ø{cable_d} cable · encaje {fmt(pw)} × {fmt(ph)}", "t")
-# alzado
-ax, ay = ox4, oy4+P(fh)+140
-rect(ax,ay+P(plug_len),P(fw),P(plug_fl),"v",P(1)); rect(ax+P((fw-pw)/2),ay,P(pw),P(plug_len),"v")
-dimv(ay,ay+P(plug_len),ax+P(fw)+28,ax+P(fw), fmt(plug_len))
-dimv(ay+P(plug_len),ay+P(plug_len+plug_fl),ax+P(fw)+60,ax+P(fw), fmt(plug_fl))
-text(ax+P(fw/2), ay+P(plug_len+plug_fl)+45, f"holgura {fmt(plug_tol)} por lado (plug_tol)", "n")
+text(ox4-40, oy4-100, "4 · TAPÓN (desde dentro y en corte)", "h", "start")
+pw, ph = cav_x-2*plug_tol, cav_y-2*plug_tol           # labio por fuera
+iw, ih = pw-2*lip_w, ph-2*lip_w                        # labio por dentro
+rect(ox4,oy4,P(pod_w),P(pod_h2),"v",P(3.5))
+rect(ox4+P((pod_w-pw)/2),oy4+P((pod_h2-ph)/2),P(pw),P(ph),"v")
+rect(ox4+P((pod_w-iw)/2),oy4+P((pod_h2-ih)/2),P(iw),P(ih),"v")
+circ(ox4+P(pod_w/2),oy4+P(pod_h2/2),P(cable_d))
+dimh(ox4,ox4+P(pod_w),oy4-25,oy4); dimv(oy4,oy4+P(pod_h2),ox4-25,ox4)
+dimh(ox4+P((pod_w-pw)/2),ox4+P((pod_w+pw)/2),oy4+P(pod_h2)+30,oy4+P((pod_h2+ph)/2))
+text(ox4+P(pod_w/2), oy4+P(pod_h2)+75, f"labio {fmt(pw)} × {fmt(ph)}, pared {fmt(lip_w)} · cable Ø{cable_d}", "t")
+ax, ay = ox4, oy4+P(pod_h2)+150
+base = ay+P(lip_len)
+dpath = f"M{ax},{base} L{ax+P(pod_w)},{base} L{ax+P(pod_w)},{base+P(plug_len-3.5)} Q{ax+P(pod_w)},{base+P(plug_len)} {ax+P(pod_w-3.5)},{base+P(plug_len)} L{ax+P(3.5)},{base+P(plug_len)} Q{ax},{base+P(plug_len)} {ax},{base+P(plug_len-3.5)} Z"
+o.append(f'<path d="{dpath}" class="cut"/>')
+for x0 in ((pod_w-pw)/2, (pod_w+pw)/2-lip_w):
+    rect(ax+P(x0),ay,P(lip_w),P(lip_len)+1,"cut")
+rect(ax+P((pod_w-iw)/2),base-1,P(iw),P(plug_len-plug_end)+1,"hole")
+rect(ax+P((pod_w-cable_d)/2),base+P(plug_len-plug_end)-1,P(cable_d),P(plug_end)+2,"hole")
+o.append(f'<path d="{dpath}" class="v"/>')
+for x0 in ((pod_w-pw)/2, (pod_w+pw)/2-lip_w):
+    rect(ax+P(x0),ay,P(lip_w),P(lip_len),"v")
+line(ax+P((pod_w-iw)/2),base,ax+P((pod_w-iw)/2),base+P(plug_len-plug_end)); line(ax+P((pod_w+iw)/2),base,ax+P((pod_w+iw)/2),base+P(plug_len-plug_end))
+line(ax+P((pod_w-iw)/2),base+P(plug_len-plug_end),ax+P((pod_w-cable_d)/2),base+P(plug_len-plug_end))
+line(ax+P((pod_w+cable_d)/2),base+P(plug_len-plug_end),ax+P((pod_w+iw)/2),base+P(plug_len-plug_end))
+line(ax+P((pod_w-cable_d)/2),base+P(plug_len-plug_end),ax+P((pod_w-cable_d)/2),base+P(plug_len)); line(ax+P((pod_w+cable_d)/2),base+P(plug_len-plug_end),ax+P((pod_w+cable_d)/2),base+P(plug_len))
+dimv(ay,base,ax+P(pod_w)+28,ax+P((pod_w+pw)/2), fmt(lip_len))
+dimv(base,base+P(plug_len),ax+P(pod_w)+28,ax+P(pod_w), fmt(plug_len))
+dimv(base+P(plug_len-plug_end),base+P(plug_len),ax-25,ax+P((pod_w-iw)/2), fmt(plug_end))
+text(ax+P(pod_w/2), base+P(plug_len)+40, "por fuera sigue la forma de la cápsula", "n")
+text(ax+P(pod_w/2), base+P(plug_len)+60, f"holgura del labio {fmt(plug_tol)} por lado (plug_tol)", "n")
 
 # ---- tabla ----
 tx, ty = 640, 720

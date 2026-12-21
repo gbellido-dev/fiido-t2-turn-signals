@@ -56,9 +56,13 @@ pod_gap   = 1;         // separación extra entre la cápsula y la parte de abaj
 pod_r     = 3.5;
 
 /* [Tapón] */
-plug_len  = 4;         // lo que entra en la cápsula
-plug_fl   = 2;         // valona
-plug_tol  = 0.15;      // holgura por lado (ajústala a tu impresora)
+// El tapón es el final redondeado de la propia cápsula, cortado con un plano: por fuera sigue la
+// forma de la pieza y solo se ve una línea de unión. Por dentro lleva un labio que entra en el hueco.
+plug_len  = 4;         // largo del tapón (el corte queda a esta distancia del final de la cápsula)
+plug_end  = 1.6;       // grosor del fondo del tapón
+lip_len   = 3;         // labio que entra en el hueco de la cápsula
+lip_w     = 1.2;       // pared del labio
+plug_tol  = 0.15;      // holgura por lado del labio (ajústala a tu impresora)
 cable_d   = 5;
 
 $fn = 64;
@@ -76,7 +80,7 @@ s_t = sin(tilt); c_t = cos(tilt);
 // el borde más adelantado del panel queda a ras de la tapa
 pan_y = face_y + flush - pod_h * abs(s_t);
 // la parte más alta de la cápsula (con el tapón) queda justo por debajo de la abrazadera
-top_off = max(pod_h * c_t, -(L + plug_fl) * s_t + pod_h * c_t);
+top_off = max(pod_h * c_t, -L * s_t + pod_h * c_t);
 pan_z = cl_bot - clear - pod_gap - top_off;
 
 // marco del interruptor: origen en el centro exterior del panel, +z local = palanca
@@ -108,21 +112,29 @@ module pod() {
     sw_frame() rbox([-pod_w / 2, -pod_h, -L], [pod_w / 2, pod_h, 0], pod_r);
 }
 
+// forma exterior completa (tapa + cápsula), antes de vaciarla
+module body_outer() {
+    cover();
+    // la tapa baja por la cara de la abrazadera y envuelve la cápsula por debajo
+    hull() {
+        pod();
+        intersection() {
+            cover();
+            translate([-big / 2, -big / 2, -big + cl_bot]) cube(big);
+        }
+    }
+}
+// zona del tapón: los últimos plug_len mm de la cápsula, cortados con un plano perpendicular al eje
+module plug_zone() {
+    sw_frame() translate([-big / 2, -pod_h - 4, -L - 2]) cube([big, 2 * pod_h + 8, plug_len + 2]);
+}
+
 module soporte() {
     difference() {
         union() {
             difference() {
-                union() {
-                    cover();
-                    // la tapa baja por la cara de la abrazadera y envuelve la cápsula por debajo
-                    hull() {
-                        pod();
-                        intersection() {
-                            cover();
-                            translate([-big / 2, -big / 2, -big + cl_bot]) cube(big);
-                        }
-                    }
-                }
+                body_outer();
+                plug_zone();
                 clamp_model(clear);
                 bar_model(2);
             }
@@ -146,18 +158,35 @@ module soporte() {
     }
 }
 
-// ---------- tapón trasero con salida de cable ----------
-module tapon() {
+// ---------- tapón: el final redondeado de la cápsula ----------
+// en coordenadas de la bici (ya colocado)
+module tapon_montado() {
     difference() {
         union() {
-            translate([-cav_x / 2 + plug_tol, -cav_y / 2 + plug_tol, 0])
-                cube([cav_x - 2 * plug_tol, cav_y - 2 * plug_tol, plug_len]);
-            translate([0, 0, -plug_fl]) rbox([-cav_x / 2 - 1.5, -pod_h + 0.5, 0], [cav_x / 2 + 1.5, pod_h - 0.5, plug_fl + 0.5], 1);
+            intersection() { body_outer(); plug_zone(); }
+            // labio que entra en el hueco
+            sw_frame() translate([0, 0, -L + plug_len - eps]) difference() {
+                translate([-cav_x / 2 + plug_tol, -cav_y / 2 + plug_tol, 0])
+                    cube([cav_x - 2 * plug_tol, cav_y - 2 * plug_tol, lip_len + eps]);
+                translate([-cav_x / 2 + plug_tol + lip_w, -cav_y / 2 + plug_tol + lip_w, -1])
+                    cube([cav_x - 2 * (plug_tol + lip_w), cav_y - 2 * (plug_tol + lip_w), lip_len + 2]);
+            }
         }
-        translate([0, 0, -big / 2]) cylinder(d = cable_d, h = big);
-        // vaciado para que no choque con las patillas
-        translate([-cav_x / 2 + 1.5, -cav_y / 2 + 1.5, 1.2]) cube([cav_x - 3, cav_y - 3, plug_len]);
+        clamp_model(clear);
+        bar_model(2);
+        sw_frame() {
+            // por dentro sigue el hueco del interruptor: más sitio para las soldaduras
+            translate([-cav_x / 2 + plug_tol + lip_w, -cav_y / 2 + plug_tol + lip_w, -L + plug_end])
+                cube([cav_x - 2 * (plug_tol + lip_w), cav_y - 2 * (plug_tol + lip_w), plug_len]);
+            // salida del cable, con los bordes achaflanados
+            translate([0, 0, -L - 1]) cylinder(d = cable_d, h = plug_end + 2);
+            translate([0, 0, -L - eps]) cylinder(d1 = cable_d + 1.6, d2 = cable_d, h = 0.8);
+        }
     }
+}
+// para imprimir: de pie sobre el final redondeado, con el labio hacia arriba
+module tapon() {
+    translate([0, 0, L]) rotate([90 - tilt, 0, 0]) translate([0, -pan_y, -pan_z]) tapon_montado();
 }
 
 module switch_ref() {
@@ -183,7 +212,7 @@ module print_soporte() {
 
 if (part == "montado") {
     color("SlateGray") soporte();
-    sw_frame() translate([0, 0, -L]) color("DimGray") tapon();
+    color("DimGray") tapon_montado();
     if (show_ref) {
         switch_ref();
         %clamp_model();
@@ -192,8 +221,8 @@ if (part == "montado") {
 } else if (part == "soporte") {
     print_soporte();
 } else if (part == "tapon") {
-    translate([0, 0, plug_fl]) tapon();
+    tapon();
 } else if (part == "imprimir") {
     print_soporte();
-    translate([0, 70, plug_fl]) tapon();
+    translate([0, 70, 0]) tapon();
 }

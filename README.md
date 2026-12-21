@@ -170,7 +170,12 @@ Es simétrica, así que vale para los dos lados del manillar.
 ![Desde el ciclista](img/retrovisor_ciclista.png)
 
 - `interruptor_retrovisor.stl`: la pieza, ya orientada para imprimir.
-- `interruptor_retrovisor_tapon.stl`: tapón trasero a presión con salida de cable Ø5. La holgura se ajusta con `plug_tol`.
+- `interruptor_retrovisor_tapon.stl`: tapón trasero. Es el final redondeado de la propia cápsula, cortado con un plano a 4 mm del final: por fuera sigue la forma de la pieza y solo se ve una línea de unión.
+  - Por dentro lleva un labio de 3 mm que entra en el hueco y lo centra. Se sujeta a presión y con la silicona.
+  - Salida de cable de Ø5. La holgura del labio se ajusta con `plug_tol`.
+  - Se imprime de pie sobre el final redondeado, con el labio hacia arriba.
+
+![Tapón integrado en la cápsula](img/retrovisor_tapon.png)
 - Montaje:
   1. Quita la tuerca interior del interruptor (la que queda entre el cuerpo y el panel): no cabe en el hueco y no hace falta. Mete el interruptor por detrás hasta que el cuerpo apoye en el panel y apriétalo con la tuerca exterior.
      El hueco mide 14 × 9 mm: deja 0,5 mm de holgura por lado a un cuerpo de 13 × 8 mm.
