@@ -1,21 +1,20 @@
 // Mando de intermitentes que se monta sobre la abrazadera del retrovisor (Fiido T2)
 //
 // La abrazadera del retrovisor tiene una mitad visible (la que mira al ciclista) con dos
-// agujeros pasantes, uno por encima y otro por debajo del manillar. Esta pieza es una
-// tapa que cubre esa cara visible y se sujeta con esos mismos dos tornillos (más largos).
-// A un lado, hacia la potencia, lleva la cápsula del interruptor ON-OFF-ON con la palanca
-// inclinada hacia el ciclista. El interruptor entra por detrás y se cierra con un tapón
-// con salida de cable.
+// agujeros pasantes, uno por encima y otro por debajo del manillar. Esta pieza abraza esa
+// cara visible y se sujeta con esos mismos dos tornillos (más largos). Baja por la cara de
+// la abrazadera y, por DEBAJO de ella, envuelve el interruptor ON-OFF-ON: el cuerpo queda
+// escondido bajo la abrazadera y solo asoma la palanca, hacia el ciclista.
+// El interruptor entra por detrás y se cierra con un tapón con salida de cable.
 //
 // Ejes (montado en la bici):
-//   X = a lo largo del manillar (+X = izquierda del ciclista)
+//   X = a lo largo del manillar
 //   Y = hacia el ciclista; Y = 0 es el plano donde apoyan las cabezas de los tornillos
 //   Z = arriba; Z = 0 es la altura del eje del manillar
 // Las medidas de la abrazadera salen de fotos: compruébalas con un calibre.
 
 /* [Qué generar] */
 part = "montado";      // "montado", "soporte", "tapon", "imprimir"
-side = -1;             // -1: manillar izquierdo (cápsula hacia la potencia); +1: manillar derecho
 show_ref = true;       // en "montado": abrazadera, manillar e interruptor de referencia
 
 /* [Abrazadera del retrovisor (MEDIR)] */
@@ -26,11 +25,12 @@ cl_w      = 21;        // ancho de la abrazadera a lo largo del manillar
 bar_d     = 22.2;      // manillar
 bar_y     = -13.6;     // eje del manillar respecto al apoyo de las cabezas
 ring_r    = 17;        // radio exterior del aro de la abrazadera
-boss_d    = 16.5;      // cilindro donde rosca el brazo del espejo
+boss_d    = 16.5;      // cilindro de arriba donde rosca el brazo del espejo
 boss_y    = -7.6;      // su eje respecto al apoyo de las cabezas
 boss_z1   = 40;        // hasta dónde sube
-boss_up   = true;      // el cilindro del espejo está arriba (tornillo de arriba pasa por su base)
 ear_w     = 13;        // orejeta del tornillo de abajo
+ear_bot   = 7;         // lo que baja la abrazadera por debajo del eje del tornillo de abajo
+cl_depth  = 31;        // fondo de la abrazadera completa (las dos mitades) desde el apoyo de las cabezas
 clear     = 1;         // holgura alrededor de la abrazadera
 
 /* [Tapa] */
@@ -38,7 +38,8 @@ leg_d     = 9;         // patas que apoyan en los asientos de los tornillos
 plate_y   = 4.5;       // cara interior de la tapa (deja pasar el abombado del aro)
 plate_t   = 5;         // grosor de la tapa
 head_sink = 3;         // la cabeza se hunde en la tapa
-cover_m   = 2.5;       // margen de la tapa alrededor de la abrazadera
+cover_m   = 2.5;       // margen de la tapa a cada lado de la abrazadera
+cover_top = 27;        // hasta dónde sube la tapa (el cilindro del espejo queda libre)
 round_r   = 3;
 
 /* [Interruptor] */
@@ -49,10 +50,9 @@ cav_x     = 15;
 cav_y     = 11;
 cav_len   = 18;        // del panel al tapón: cuerpo + patillas + soldaduras
 wall      = 2.2;
-tilt      = 0;         // inclinación de la palanca hacia arriba (0 = horizontal, hacia el ciclista)
-pan_z     = 22;        // altura del centro del panel sobre el eje del manillar: la cápsula pasa por encima del manillar
-flush     = 0;         // cuánto sobresale el panel respecto a la cara de la tapa (0 = a ras)
-pod_gap   = 1.5;       // separación lateral entre la cápsula y la abrazadera
+tilt      = -15;       // inclinación de la palanca: negativo = hacia abajo, como en el croquis
+flush     = 0;         // cuánto sobresale el panel respecto a la cara de la tapa
+pod_gap   = 1;         // separación extra entre la cápsula y la parte de abajo de la abrazadera
 pod_r     = 3.5;
 
 /* [Tapón] */
@@ -66,27 +66,21 @@ big = 200;
 eps = 0.01;
 
 R      = bar_d / 2;
-pod_x  = cav_x + 2 * wall;
+pod_w  = max(cav_x + 2 * wall, cl_w + 2 * cover_m);   // mismo ancho que la tapa: perfil continuo
 pod_h  = cav_y / 2 + wall;
 L      = panel_t + cav_len + plug_len;      // largo de la cápsula a lo largo del eje
-pod_xc = cl_w / 2 + cover_m + pod_gap + pod_x / 2 - 2;   // centro de la cápsula en X (sin signo)
+face_y = plate_y + plate_t;                 // cara exterior de la tapa
+cl_bot = -(scr_sp / 2 + ear_bot);           // parte de abajo de la abrazadera
 s_t = sin(tilt); c_t = cos(tilt);
 
-// el panel se pone lo más cerca posible del manillar sin que la cápsula ni el tapón lo toquen
-Rc = R + 2.5;
-function need(dy, dz) = let(z = pan_z + dz) abs(z) >= Rc ? -big : bar_y + sqrt(Rc * Rc - z * z) - dy;
-// puntos del contorno trasero e inferior de la cápsula (coordenadas locales -> desplazamiento)
-function off(ly, lz) = [ly * s_t + lz * c_t, -ly * c_t + lz * s_t];   // [dY, dZ]
-pts = concat(
-    [for (ly = [-pod_h : 1 : pod_h]) off(ly, -L - plug_fl)],
-    [for (lz = [-L - plug_fl : 1 : 0]) off(pod_h, lz)],
-    [for (lz = [-L - plug_fl : 1 : 0]) off(-pod_h, lz)]);
-pan_y = max(concat([plate_y + plate_t + flush], [for (p = pts) need(p[0], p[1])]));
-
-zs = boss_up ? 1 : -1;      // refleja en Z si el cilindro del espejo está abajo
+// el borde más adelantado del panel queda a ras de la tapa
+pan_y = face_y + flush - pod_h * abs(s_t);
+// la parte más alta de la cápsula (con el tapón) queda justo por debajo de la abrazadera
+top_off = max(pod_h * c_t, -(L + plug_fl) * s_t + pod_h * c_t);
+pan_z = cl_bot - clear - pod_gap - top_off;
 
 // marco del interruptor: origen en el centro exterior del panel, +z local = palanca
-module sw_frame() { translate([side * pod_xc, pan_y, pan_z]) rotate([tilt - 90, 0, 0]) children(); }
+module sw_frame() { translate([0, pan_y, pan_z]) rotate([tilt - 90, 0, 0]) children(); }
 
 module rbox(p0, p1, r) {
     hull() for (x = [p0[0] + r, p1[0] - r], y = [p0[1] + r, p1[1] - r], z = [p0[2] + r, p1[2] - r])
@@ -97,22 +91,21 @@ module rbox(p0, p1, r) {
 module clamp_model(c = 0) {
     // aro
     translate([0, bar_y, 0]) rotate([0, 90, 0]) cylinder(r = ring_r + c, h = cl_w + 2 * c, center = true);
-    // cuerpo entre el aro y los asientos de los tornillos
-    translate([-cl_w / 2 - c, -30, -scr_sp / 2 - 4 - c]) cube([cl_w + 2 * c, 30 + c, scr_sp + 8 + 2 * c]);
+    // cuerpo entre el aro y los asientos de los tornillos (las dos mitades)
+    translate([-cl_w / 2 - c, -cl_depth - c, -scr_sp / 2 - 4 - c]) cube([cl_w + 2 * c, cl_depth + 2 * c, scr_sp + 8 + 2 * c]);
     // cilindro del espejo
-    mirror([0, 0, zs < 0 ? 1 : 0]) translate([0, boss_y, scr_sp / 2 - 8]) cylinder(d = boss_d + 2 * c, h = boss_z1 - scr_sp / 2 + 8 + c);
-    // orejeta del otro tornillo
-    mirror([0, 0, zs < 0 ? 1 : 0]) translate([-ear_w / 2 - c, -30, -scr_sp / 2 - 7 - c]) cube([ear_w + 2 * c, 30 + c, 14 + 2 * c]);
+    translate([0, boss_y, scr_sp / 2 - 8]) cylinder(d = boss_d + 2 * c, h = boss_z1 - scr_sp / 2 + 8 + c);
+    // orejeta del tornillo de abajo
+    translate([-ear_w / 2 - c, -cl_depth - c, cl_bot - c]) cube([ear_w + 2 * c, cl_depth + 2 * c, ear_bot + 7 + 2 * c]);
 }
 module bar_model(c = 0) { translate([0, bar_y, 0]) rotate([0, 90, 0]) cylinder(r = R + c, h = 300, center = true); }
 
 // ---------- soporte ----------
-cov_z = scr_sp / 2 + leg_d / 2 + cover_m + 2;
 module cover() {
-    rbox([-cl_w / 2 - cover_m, 0, -cov_z], [cl_w / 2 + cover_m, plate_y + plate_t, cov_z], round_r);
+    rbox([-pod_w / 2, 0, cl_bot - clear - pod_gap - pod_h], [pod_w / 2, face_y, cover_top], round_r);
 }
 module pod() {
-    sw_frame() rbox([-pod_x / 2, -pod_h, -L], [pod_x / 2, pod_h, 0], pod_r);
+    sw_frame() rbox([-pod_w / 2, -pod_h, -L], [pod_w / 2, pod_h, 0], pod_r);
 }
 
 module soporte() {
@@ -121,22 +114,17 @@ module soporte() {
             difference() {
                 union() {
                     cover();
-                    // unión cápsula-tapa solo en la franja de la cápsula: la tapa sigue siendo un rectángulo limpio
+                    // la tapa baja por la cara de la abrazadera y envuelve la cápsula por debajo
                     hull() {
                         pod();
                         intersection() {
                             cover();
-                            translate([-big / 2, -big / 2, pan_z - pod_h - 3]) cube(big);
+                            translate([-big / 2, -big / 2, -big + cl_bot]) cube(big);
                         }
                     }
                 }
                 clamp_model(clear);
                 bar_model(2);
-                // nada por detrás del plano de los asientos fuera de la cápsula
-                difference() {
-                    translate([-big / 2, -big, -big / 2]) cube(big);
-                    hull() pod();
-                }
             }
             // patas sobre los asientos de los tornillos
             difference() {
@@ -148,7 +136,7 @@ module soporte() {
         // tornillos y hueco para las cabezas
         for (z = [-scr_sp / 2, scr_sp / 2]) translate([0, 0, z]) rotate([-90, 0, 0]) {
             translate([0, 0, -1]) cylinder(d = scr_d, h = big);
-            translate([0, 0, plate_y + plate_t - head_sink]) cylinder(d = head_d, h = big);
+            translate([0, 0, face_y - head_sink]) cylinder(d = head_d, h = big);
         }
         // hueco del interruptor (abierto por detrás) y casquillo
         sw_frame() {
@@ -164,7 +152,7 @@ module tapon() {
         union() {
             translate([-cav_x / 2 + plug_tol, -cav_y / 2 + plug_tol, 0])
                 cube([cav_x - 2 * plug_tol, cav_y - 2 * plug_tol, plug_len]);
-            translate([0, 0, -plug_fl]) rbox([-pod_x / 2 + 0.5, -pod_h + 0.5, 0], [pod_x / 2 - 0.5, pod_h - 0.5, plug_fl + 0.5], 1);
+            translate([0, 0, -plug_fl]) rbox([-cav_x / 2 - 1.5, -pod_h + 0.5, 0], [cav_x / 2 + 1.5, pod_h - 0.5, plug_fl + 0.5], 1);
         }
         translate([0, 0, -big / 2]) cylinder(d = cable_d, h = big);
         // vaciado para que no choque con las patillas
@@ -185,13 +173,12 @@ module switch_ref() {
     }
 }
 
-echo(pan_y = pan_y, screw_extra = plate_y + plate_t - head_sink);
+echo(pan_y = pan_y, pan_z = pan_z, screw_extra = face_y - head_sink);
 
-// se imprime boca abajo: la cara de la tapa y el panel del interruptor están en el mismo plano
-// (Y = pan_y), así que todo apoya en la cama y el hueco del interruptor queda vertical, sin soportes.
-// Único voladizo: el techo de los rebajes de las cabezas (puente corto, se imprime bien).
+// se imprime de lado: el perfil (como en el croquis) apoya en la cama. Las capas siguen la
+// forma de gancho, que es como más resiste, y el hueco del interruptor solo necesita un puente corto.
 module print_soporte() {
-    translate([0, 0, max(pan_y, plate_y + plate_t)]) rotate([-90, 0, 0]) soporte();
+    translate([0, 0, pod_w / 2]) rotate([0, -90, 0]) soporte();
 }
 
 if (part == "montado") {
@@ -208,5 +195,5 @@ if (part == "montado") {
     translate([0, 0, plug_fl]) tapon();
 } else if (part == "imprimir") {
     print_soporte();
-    translate([0, 50, plug_fl]) tapon();
+    translate([0, 70, plug_fl]) tapon();
 }
