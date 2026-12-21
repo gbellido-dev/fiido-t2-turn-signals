@@ -183,6 +183,10 @@ Es simétrica, así que vale para los dos lados del manillar.
 
 ![Orientación de impresión](img/retrovisor_imprimir.png)
 
+Plano de toda la pieza con cotas ([SVG](planos/pieza_retrovisor.svg)):
+
+![Plano de la pieza](planos/pieza_retrovisor.png)
+
 Plano del hueco del interruptor y del tapón ([SVG](planos/hueco_interruptor_retrovisor.svg)):
 
 ![Plano del hueco](planos/hueco_interruptor_retrovisor.png)

@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1150" viewBox="0 0 1700 1150">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1d4e89"/></marker>
+<pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#eef1f5"/><line x1="0" y1="0" x2="0" y2="7" stroke="#8792a0" stroke-width="1.2"/></pattern>
+</defs>
+<style>
+.v{fill:none;stroke:#1f2933;stroke-width:1.8}
+.cut{fill:url(#hatch);stroke:#1f2933;stroke-width:2.2;fill-rule:evenodd}
+.sil{fill:#ffffff;stroke:#1f2933;stroke-width:1.2;stroke-dasharray:6 4}
+.sil2{fill:#eef1f5;stroke:#1f2933;stroke-width:2.2;fill-rule:evenodd}
+.ax{stroke:#666;stroke-width:1;stroke-dasharray:14 4 2 4}
+.ph{stroke:#999;stroke-width:1;stroke-dasharray:4 4}
+.ext{stroke:#1d4e89;stroke-width:0.9} .dim{stroke:#1d4e89;stroke-width:1.1} .ld{stroke:#1d4e89;stroke-width:1}
+text{font-family:DejaVu Sans,Arial,sans-serif}
+.t{font-size:16px;fill:#1d4e89} .h{font-size:20px;font-weight:bold;fill:#1f2933} .n{font-size:14px;fill:#555}
+.m{font-size:16px;font-weight:bold;fill:#1f2933}
+</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="60.0" y="60.0" class="h" text-anchor="start">1 · SECCIÓN POR EL CENTRO (vista lateral, a lo largo del manillar)</text>
+<path d="
+M 480.18,665.33 L 499.47,593.36 L 505.79,554.73 L 505.79,150.87 L 504.17,144.82 L 501.04,139.39
+ L 496.61,134.96 L 491.18,131.83 L 485.13,130.21 L 450.87,130.21 L 444.82,131.83 L 439.39,134.96
+ L 434.96,139.39 L 431.83,144.82 L 430.21,150.87 L 430.21,162.00 L 433.47,162.00 L 433.47,166.00
+ L 430.00,166.00 L 430.00,238.00 L 433.47,238.00 L 433.47,422.00 L 430.00,422.00 L 430.00,494.00
+ L 433.47,494.00 L 433.47,498.00 L 405.10,506.00 L 399.84,506.00 L 328.96,524.67 L 321.90,526.57
+ L 315.57,530.22 L 310.40,535.39 L 306.75,541.72 L 287.46,613.69 L 287.46,621.00 L 289.35,628.06
+ L 293.01,634.39 L 298.18,639.56 L 304.51,643.21 L 450.66,682.37 L 457.97,682.37 L 465.03,680.48
+ L 471.36,676.83 L 476.53,671.66 z
+" class="sil"/>
+<path d="
+M 287.46,621.00 L 289.35,628.06 L 293.01,634.39 L 298.18,639.56 L 304.51,643.21 L 450.66,682.37
+ L 457.97,682.37 L 465.03,680.48 L 471.36,676.83 L 476.53,671.66 L 480.18,665.33 L 480.22,665.21
+ L 480.31,664.86 L 480.66,663.56 L 482.99,654.84 L 460.04,648.69 L 457.56,657.97 L 287.79,612.48
+ L 287.49,613.57 L 287.46,613.69 z
+M 306.42,542.93 L 476.19,588.42 L 473.71,597.69 L 496.66,603.84 L 498.99,595.12 L 499.34,593.83
+ L 499.47,593.36 L 505.79,554.73 L 505.79,510.00 L 482.00,510.00 L 482.00,480.00 L 430.00,480.00
+ L 430.00,494.00 L 438.00,494.00 L 438.00,506.00 L 399.84,506.00 L 328.96,524.67 L 321.90,526.57
+ L 315.57,530.22 L 310.40,535.39 L 306.75,541.72 z
+M 430.00,436.00 L 482.00,436.00 L 482.00,406.00 L 505.79,406.00 L 505.79,254.00 L 482.00,254.00
+ L 482.00,224.00 L 430.00,224.00 L 430.00,238.00 L 439.69,238.00 L 448.05,251.94 L 454.99,266.63
+ L 460.47,281.93 L 464.42,297.69 L 466.80,313.77 L 467.60,330.00 L 466.80,346.23 L 464.42,362.31
+ L 460.47,378.07 L 454.99,393.37 L 448.05,408.06 L 439.69,422.00 L 430.00,422.00 z
+M 430.00,180.00 L 482.00,180.00 L 482.00,150.00 L 505.56,150.00 L 504.17,144.82 L 501.04,139.39
+ L 496.61,134.96 L 491.18,131.83 L 485.13,130.21 L 450.87,130.21 L 444.82,131.83 L 439.39,134.96
+ L 434.96,139.39 L 431.83,144.82 L 430.21,150.87 L 430.21,162.00 L 438.00,162.00 L 438.00,166.00
+ L 430.00,166.00 z
+" class="cut"/>
+<line x1="254.0" y1="202.0" x2="542.0" y2="202.0" class="ax"/>
+<line x1="254.0" y1="458.0" x2="542.0" y2="458.0" class="ax"/>
+<line x1="262.0" y1="498.0" x2="430.0" y2="498.0" class="ph"/>
+<text x="258.0" y="503.0" class="n" text-anchor="end">borde inferior abrazadera</text>
+<line x1="430.0" y1="106.0" x2="430.0" y2="778.0" class="ph"/>
+<text x="430.0" y="794.0" class="n" text-anchor="middle">apoyo de las cabezas (Y = 0)</text>
+<line x1="536.4" y1="641.8" x2="273.7" y2="571.4" class="ax"/>
+<line x1="286.0" y1="682.4" x2="232.0" y2="682.4" class="ext"/>
+<line x1="286.0" y1="130.0" x2="232.0" y2="130.0" class="ext"/>
+<line x1="238.0" y1="682.4" x2="238.0" y2="130.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="232.0" y="406.2" class="t" text-anchor="middle" transform="rotate(-90 232.0 406.2)">69</text>
+<line x1="506.0" y1="202.0" x2="556.0" y2="202.0" class="ext"/>
+<line x1="506.0" y1="130.0" x2="556.0" y2="130.0" class="ext"/>
+<line x1="550.0" y1="202.0" x2="550.0" y2="130.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="566.0" y="166.0" class="t" text-anchor="middle" transform="rotate(-90 566.0 166.0)">9</text>
+<line x1="506.0" y1="458.0" x2="556.0" y2="458.0" class="ext"/>
+<line x1="506.0" y1="202.0" x2="556.0" y2="202.0" class="ext"/>
+<line x1="550.0" y1="458.0" x2="550.0" y2="202.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="566.0" y="330.0" class="t" text-anchor="middle" transform="rotate(-90 566.0 330.0)">32 entre tornillos</text>
+<line x1="506.0" y1="629.4" x2="604.0" y2="629.4" class="ext"/>
+<line x1="506.0" y1="458.0" x2="604.0" y2="458.0" class="ext"/>
+<line x1="598.0" y1="629.4" x2="598.0" y2="458.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="614.0" y="543.7" class="t" text-anchor="middle" transform="rotate(-90 614.0 543.7)">21,4</text>
+<line x1="382.0" y1="498.0" x2="328.0" y2="498.0" class="ext"/>
+<line x1="382.0" y1="458.0" x2="328.0" y2="458.0" class="ext"/>
+<line x1="334.0" y1="498.0" x2="334.0" y2="458.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="328.0" y="478.0" class="t" text-anchor="middle" transform="rotate(-90 328.0 478.0)">5</text>
+<line x1="287.6" y1="682.4" x2="287.6" y2="752.0" class="ext"/>
+<line x1="506.0" y1="682.4" x2="506.0" y2="752.0" class="ext"/>
+<line x1="287.6" y1="746.0" x2="506.0" y2="746.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="396.8" y="740.0" class="t" text-anchor="middle">27,3</text>
+<line x1="430.0" y1="130.0" x2="430.0" y2="84.0" class="ext"/>
+<line x1="466.0" y1="130.0" x2="466.0" y2="84.0" class="ext"/>
+<line x1="430.0" y1="90.0" x2="466.0" y2="90.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="448.0" y="84.0" class="t" text-anchor="middle">4,5</text>
+<line x1="466.0" y1="130.0" x2="466.0" y2="84.0" class="ext"/>
+<line x1="506.0" y1="130.0" x2="506.0" y2="84.0" class="ext"/>
+<line x1="466.0" y1="90.0" x2="506.0" y2="90.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="486.0" y="84.0" class="t" text-anchor="middle">5</text>
+<line x1="430.0" y1="650.0" x2="430.0" y2="704.0" class="ext"/>
+<line x1="490.1" y1="650.0" x2="490.1" y2="704.0" class="ext"/>
+<line x1="430.0" y1="698.0" x2="490.1" y2="698.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="460.0" y="692.0" class="t" text-anchor="middle">7,5</text>
+<line x1="494.0" y1="162.0" x2="554.0" y2="122.0" class="ld"/>
+<text x="558.0" y="127.0" class="t" text-anchor="start">Ø13 × 3 / Ø5,5</text>
+<line x1="448.0" y1="494.0" x2="568.0" y2="564.0" class="ld"/>
+<text x="572.0" y="569.0" class="t" text-anchor="start">patas Ø9 sobre los asientos</text>
+<line x1="498.1" y1="645.4" x2="558.1" y2="715.4" class="ld"/>
+<text x="562.1" y="720.4" class="t" text-anchor="start">panel 3 · casquillo Ø6,6</text>
+<line x1="358.7" y1="594.2" x2="248.7" y2="644.2" class="ld"/>
+<text x="244.7" y="649.2" class="t" text-anchor="end">hueco del interruptor</text>
+<text x="580.1" y="599.4" class="t" text-anchor="start">eje palanca 15° hacia abajo</text>
+<text x="398.0" y="846.0" class="n" text-anchor="middle">← hacia delante de la bici          hacia el ciclista →</text>
+<text x="80.0" y="886.0" class="t" text-anchor="start">Cápsula: 24 de ancho × 15,4 de alto × 25 de largo a lo largo del eje de la palanca</text>
+<text x="80.0" y="914.0" class="t" text-anchor="start">Hueco del interruptor: 14 × 9, 18 desde el panel hasta el tapón + 4 del tapón (detalle en el plano del hueco)</text>
+<text x="860.0" y="60.0" class="h" text-anchor="start">2 · FRONTAL (desde el ciclista)</text>
+<path d="
+M 1055.18,681.46 L 1061.88,678.78 L 1067.63,674.52 L 1072.04,668.97 L 1074.81,662.50 L 1075.76,655.56
+ L 1075.79,554.73 L 1075.79,150.87 L 1074.17,144.82 L 1071.04,139.39 L 1066.61,134.96 L 1061.18,131.83
+ L 1055.13,130.21 L 904.87,130.21 L 898.82,131.83 L 893.39,134.96 L 888.96,139.39 L 885.83,144.82
+ L 884.21,150.87 L 884.21,554.73 L 884.24,655.56 L 885.19,662.50 L 887.96,668.97 L 892.37,674.52
+ L 898.12,678.78 L 904.82,681.46 L 912.00,682.37 L 1048.00,682.37 z
+M 977.84,223.89 L 975.71,223.58 L 973.61,223.05 L 971.58,222.33 L 969.63,221.40 L 967.78,220.29
+ L 966.04,219.01 L 964.44,217.56 L 962.99,215.96 L 961.71,214.22 L 960.60,212.37 L 959.67,210.42
+ L 958.95,208.39 L 958.42,206.29 L 958.11,204.16 L 958.00,202.00 L 958.11,199.84 L 958.42,197.71
+ L 958.95,195.61 L 959.67,193.58 L 960.60,191.63 L 961.71,189.78 L 962.99,188.04 L 964.44,186.44
+ L 966.04,184.99 L 967.78,183.71 L 969.63,182.60 L 971.58,181.67 L 973.61,180.95 L 975.71,180.42
+ L 977.84,180.11 L 980.00,180.00 L 982.16,180.11 L 984.29,180.42 L 986.39,180.95 L 988.42,181.67
+ L 990.37,182.60 L 992.22,183.71 L 993.96,184.99 L 995.56,186.44 L 997.01,188.04 L 998.29,189.78
+ L 999.40,191.63 L 1000.33,193.58 L 1001.05,195.61 L 1001.58,197.71 L 1001.89,199.84 L 1002.00,202.00
+ L 1001.89,204.16 L 1001.58,206.29 L 1001.05,208.39 L 1000.33,210.42 L 999.40,212.37 L 998.29,214.22
+ L 997.01,215.96 L 995.56,217.56 L 993.96,219.01 L 992.22,220.29 L 990.37,221.40 L 988.42,222.33
+ L 986.39,223.05 L 984.29,223.58 L 982.16,223.89 L 980.00,224.00 z
+M 977.84,479.89 L 975.71,479.58 L 973.61,479.05 L 971.58,478.33 L 969.63,477.40 L 967.78,476.29
+ L 966.04,475.01 L 964.44,473.56 L 962.99,471.96 L 961.71,470.22 L 960.60,468.37 L 959.67,466.42
+ L 958.95,464.39 L 958.42,462.29 L 958.11,460.16 L 958.00,458.00 L 958.11,455.84 L 958.42,453.71
+ L 958.95,451.61 L 959.67,449.58 L 960.60,447.63 L 961.71,445.78 L 962.99,444.04 L 964.44,442.44
+ L 966.04,440.99 L 967.78,439.71 L 969.63,438.60 L 971.58,437.67 L 973.61,436.95 L 975.71,436.42
+ L 977.84,436.11 L 980.00,436.00 L 982.16,436.11 L 984.29,436.42 L 986.39,436.95 L 988.42,437.67
+ L 990.37,438.60 L 992.22,439.71 L 993.96,440.99 L 995.56,442.44 L 997.01,444.04 L 998.29,445.78
+ L 999.40,447.63 L 1000.33,449.58 L 1001.05,451.61 L 1001.58,453.71 L 1001.89,455.84 L 1002.00,458.00
+ L 1001.89,460.16 L 1001.58,462.29 L 1001.05,464.39 L 1000.33,466.42 L 999.40,468.37 L 998.29,470.22
+ L 997.01,471.96 L 995.56,473.56 L 993.96,475.01 L 992.22,476.29 L 990.37,477.40 L 988.42,478.33
+ L 986.39,479.05 L 984.29,479.58 L 982.16,479.89 L 980.00,480.00 z
+M 960.24,612.48 L 961.33,611.31 L 963.25,609.63 L 965.33,608.14 L 967.56,606.85 L 969.90,605.78
+ L 972.34,604.94 L 974.85,604.33 L 977.41,603.97 L 980.00,603.84 L 982.59,603.97 L 985.15,604.33
+ L 987.66,604.94 L 990.10,605.78 L 992.44,606.85 L 994.67,608.14 L 996.75,609.63 L 998.67,611.31
+ L 999.76,612.48 z
+" class="sil2"/>
+<circle cx="980.0" cy="202.0" r="22.0" class="v"/>
+<circle cx="980.0" cy="202.0" r="52.0" class="v"/>
+<line x1="852.0" y1="202.0" x2="1108.0" y2="202.0" class="ax"/>
+<circle cx="980.0" cy="458.0" r="22.0" class="v"/>
+<circle cx="980.0" cy="458.0" r="52.0" class="v"/>
+<line x1="852.0" y1="458.0" x2="1108.0" y2="458.0" class="ax"/>
+<line x1="980.0" y1="98.0" x2="980.0" y2="706.0" class="ax"/>
+<line x1="884.0" y1="130.0" x2="884.0" y2="76.0" class="ext"/>
+<line x1="1076.0" y1="130.0" x2="1076.0" y2="76.0" class="ext"/>
+<line x1="884.0" y1="82.0" x2="1076.0" y2="82.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="980.0" y="76.0" class="t" text-anchor="middle">24</text>
+<line x1="1076.0" y1="458.0" x2="1130.0" y2="458.0" class="ext"/>
+<line x1="1076.0" y1="202.0" x2="1130.0" y2="202.0" class="ext"/>
+<line x1="1124.0" y1="458.0" x2="1124.0" y2="202.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="1140.0" y="330.0" class="t" text-anchor="middle" transform="rotate(-90 1140.0 330.0)">32</text>
+<line x1="1076.0" y1="202.0" x2="1130.0" y2="202.0" class="ext"/>
+<line x1="1076.0" y1="130.0" x2="1130.0" y2="130.0" class="ext"/>
+<line x1="1124.0" y1="202.0" x2="1124.0" y2="130.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="1140.0" y="166.0" class="t" text-anchor="middle" transform="rotate(-90 1140.0 166.0)">9</text>
+<line x1="884.0" y1="682.4" x2="782.0" y2="682.4" class="ext"/>
+<line x1="884.0" y1="130.0" x2="782.0" y2="130.0" class="ext"/>
+<line x1="788.0" y1="682.4" x2="788.0" y2="130.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="782.0" y="406.2" class="t" text-anchor="middle" transform="rotate(-90 782.0 406.2)">69</text>
+<line x1="1008.0" y1="174.0" x2="1128.0" y2="114.0" class="ld"/>
+<text x="1132.0" y="119.0" class="t" text-anchor="start">Ø13 × 3 / Ø5,5</text>
+<line x1="980.0" y1="603.0" x2="1100.0" y2="643.0" class="ld"/>
+<text x="1104.0" y="648.0" class="t" text-anchor="start">casquillo Ø6,6 (palanca)</text>
+<circle cx="980.0" cy="629.4" r="26.4" class="v"/>
+<line x1="953.6" y1="629.4" x2="830.0" y2="629.4" class="ext"/>
+<line x1="953.6" y1="458.0" x2="830.0" y2="458.0" class="ext"/>
+<line x1="836.0" y1="629.4" x2="836.0" y2="458.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="830.0" y="543.7" class="t" text-anchor="middle" transform="rotate(-90 830.0 543.7)">21,4</text>
+<text x="1300.0" y="60.0" class="h" text-anchor="start">3 · PLANTA (desde arriba)</text>
+<path d="
+M 1490.77,442.44 L 1493.36,442.17 L 1495.58,441.73 L 1497.28,441.15 L 1502.76,438.44 L 1504.46,437.38
+ L 1509.46,432.73 L 1512.99,426.86 L 1513.87,425.13 L 1515.76,418.31 L 1515.79,276.00 L 1515.79,248.00
+ L 1514.98,241.84 L 1512.61,236.10 L 1508.83,231.17 L 1503.90,227.39 L 1498.16,225.02 L 1492.00,224.21
+ L 1348.00,224.21 L 1341.84,225.02 L 1336.10,227.39 L 1331.17,231.17 L 1327.39,236.10 L 1325.02,241.84
+ L 1324.21,248.00 L 1324.21,276.00 L 1324.24,418.31 L 1326.13,425.13 L 1327.01,426.86 L 1330.54,432.73
+ L 1335.54,437.38 L 1337.24,438.44 L 1342.72,441.15 L 1344.42,441.73 L 1346.64,442.17 L 1349.23,442.44
+ L 1352.00,442.54 L 1488.00,442.54 z
+" class="sil2"/>
+<line x1="1324.0" y1="224.0" x2="1324.0" y2="166.0" class="ext"/>
+<line x1="1516.0" y1="224.0" x2="1516.0" y2="166.0" class="ext"/>
+<line x1="1324.0" y1="172.0" x2="1516.0" y2="172.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="1420.0" y="166.0" class="t" text-anchor="middle">24</text>
+<line x1="1516.0" y1="442.4" x2="1562.0" y2="442.4" class="ext"/>
+<line x1="1516.0" y1="224.0" x2="1562.0" y2="224.0" class="ext"/>
+<line x1="1556.0" y1="442.4" x2="1556.0" y2="224.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="1572.0" y="333.2" class="t" text-anchor="middle" transform="rotate(-90 1572.0 333.2)">27,3</text>
+<text x="1420.0" y="148.0" class="n" text-anchor="middle">ciclista ↑</text>
+<text x="860.0" y="936.0" class="h" text-anchor="start">Resumen</text>
+<text x="860.0" y="970.0" class="m" text-anchor="start">Tornillos</text>
+<text x="1120.0" y="970.0" class="t" text-anchor="start">M5, unos 6,5 mm más largos que los originales</text>
+<text x="860.0" y="996.0" class="m" text-anchor="start">Distancia entre tornillos</text>
+<text x="1120.0" y="996.0" class="t" text-anchor="start">32 mm (medida)</text>
+<text x="860.0" y="1022.0" class="m" text-anchor="start">Cápsula del interruptor</text>
+<text x="1120.0" y="1022.0" class="t" text-anchor="start">justo debajo de la abrazadera, con 2 mm de holgura</text>
+<text x="860.0" y="1048.0" class="m" text-anchor="start">Hueco del interruptor</text>
+<text x="1120.0" y="1048.0" class="t" text-anchor="start">14 × 9 mm, 18 mm hasta el tapón + 4 del tapón</text>
+<text x="860.0" y="1074.0" class="m" text-anchor="start">Ancho de la pieza</text>
+<text x="1120.0" y="1074.0" class="t" text-anchor="start">24 mm (abrazadera 19 + 2,5 por lado)</text>
+<text x="860.0" y="1100.0" class="m" text-anchor="start">Impresión</text>
+<text x="1120.0" y="1100.0" class="t" text-anchor="start">de lado, con este perfil apoyado en la cama; brim</text>
+<text x="40.0" y="1130.0" class="n" text-anchor="start">Cotas en mm · escala 8:1 en pantalla · interruptor_retrovisor.scad · Fiido T2</text>
+</svg>
