@@ -182,6 +182,10 @@ Es simétrica, así que vale para los dos lados del manillar.
 
 ![Orientación de impresión](img/retrovisor_imprimir.png)
 
+Plano del hueco del interruptor y del tapón ([SVG](planos/hueco_interruptor_retrovisor.svg)):
+
+![Plano del hueco](planos/hueco_interruptor_retrovisor.png)
+
 **Medidas estimadas a partir de las fotos. Compruébalas con el calibre antes de imprimir:**
 
 | Parámetro | Valor | Qué es |
