@@ -14,7 +14,7 @@
 // Las medidas de la abrazadera salen de fotos: compruébalas con un calibre.
 
 /* [Qué generar] */
-part = "montado";      // "montado", "soporte", "tapon", "imprimir"
+part = "montado";      // "montado", "explotada", "soporte", "tapon", "imprimir"
 show_ref = true;       // en "montado": abrazadera, manillar e interruptor de referencia
 
 /* [Abrazadera del retrovisor (MEDIR)] */
@@ -210,7 +210,60 @@ module print_soporte() {
     translate([0, 0, pod_w / 2]) rotate([0, -90, 0]) soporte();
 }
 
-if (part == "montado") {
+// ---------- vista explotada ----------
+ex_sop = 72;      // la pieza se separa de la abrazadera hacia el ciclista
+ex_scr = 22;      // los tornillos, más allá de la pieza
+ex_sw  = 24;      // el interruptor sale por detrás de la cápsula
+ex_nut = 16;      // la tuerca, por delante del panel
+ex_cap = 44;      // el tapón, detrás del interruptor
+scr_len = 30;     // tornillo de dibujo (M5)
+
+module screw_m5() {   // cabeza hacia +Y, caña hacia -Y
+    color("Gainsboro") {
+        rotate([-90, 0, 0]) difference() {
+            cylinder(d = 8.5, h = 5);
+            translate([0, 0, 2]) cylinder(d = 4.6, h = 4, $fn = 6);
+        }
+        rotate([90, 0, 0]) cylinder(d = 5, h = scr_len);
+    }
+}
+module switch_body() {
+    sw_frame() translate([0, 0, -panel_t]) {
+        color("red") translate([-6.5, -4, -10]) cube([13, 8, 10]);
+        color("silver") {
+            cylinder(d = 6.35, h = 10);
+            translate([0, 0, 10]) cylinder(d1 = 3, d2 = 4.5, h = 11);
+            for (x = [-4.7, 0, 4.7]) translate([x - 0.6, -1, -15]) cube([1.2, 2, 5]);
+        }
+    }
+}
+module switch_nut() { sw_frame() color("silver") cylinder(d = 9.5, h = 2.5, $fn = 6); }
+module guide(p0, p1) {   // línea de montaje
+    color("DarkGray") hull() { translate(p0) sphere(d = 0.5, $fn = 8); translate(p1) sphere(d = 0.5, $fn = 8); }
+}
+// desplaza a lo largo del eje de la palanca (+ = hacia la palanca)
+module along(d) { translate([0, c_t * d, s_t * d]) children(); }
+
+module explotada() {
+    color("#2b2b2b") clamp_model();
+    translate([0, ex_sop, 0]) {
+        color("SlateGray") soporte();
+        along(-ex_sw) switch_body();
+        along(ex_nut) switch_nut();
+        along(-ex_cap) color("DimGray") tapon_montado();
+        // eje del interruptor
+        guide([0, pan_y + c_t * (ex_nut + 4), pan_z + s_t * (ex_nut + 4)],
+              [0, pan_y - c_t * (L + ex_cap + 4), pan_z - s_t * (L + ex_cap + 4)]);
+    }
+    for (z = [-scr_sp / 2, scr_sp / 2]) {
+        translate([0, ex_sop + face_y - head_sink + ex_scr, z]) screw_m5();
+        guide([0, -2, z], [0, ex_sop + face_y + ex_scr, z]);
+    }
+}
+
+if (part == "explotada") {
+    explotada();
+} else if (part == "montado") {
     color("SlateGray") soporte();
     color("DimGray") tapon_montado();
     if (show_ref) {

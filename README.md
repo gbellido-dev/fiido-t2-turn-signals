@@ -176,10 +176,15 @@ Es simétrica, así que vale para los dos lados del manillar.
   - Se imprime de pie sobre el final redondeado, con el labio hacia arriba.
 
 ![Tapón integrado en la cápsula](img/retrovisor_tapon.png)
+
+Vista explotada (se genera con `part="explotada"`):
+
+![Vista explotada](img/retrovisor_explotada.png)
+![Vista explotada, de lado](img/retrovisor_explotada_lateral.png)
 - Montaje:
   1. Quita la tuerca interior del interruptor (la que queda entre el cuerpo y el panel): no cabe en el hueco y no hace falta. Mete el interruptor por detrás hasta que el cuerpo apoye en el panel y apriétalo con la tuerca exterior.
      El hueco mide 14 × 9 mm: deja 0,5 mm de holgura por lado a un cuerpo de 13 × 8 mm.
-  2. Suelda los cables y pon el tapón.
+  2. Pasa el cable por el tapón **antes de soldar**. Suelda, rellena con silicona y encaja el tapón.
   3. Monta la pieza con los tornillos **unos 6,5 mm más largos** que los originales (M5 según las fotos; comprueba la métrica).
 - Impresión: de lado, con el perfil apoyado en la cama.
   - Las capas siguen la forma de gancho, que es como más resiste.
