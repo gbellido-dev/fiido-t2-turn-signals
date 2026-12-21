@@ -18,19 +18,19 @@ part = "montado";      // "montado", "soporte", "tapon", "imprimir"
 show_ref = true;       // en "montado": abrazadera, manillar e interruptor de referencia
 
 /* [Abrazadera del retrovisor (MEDIR)] */
-scr_sp    = 36;        // distancia entre los dos tornillos
+scr_sp    = 32;        // distancia entre los dos tornillos (medida: 32)
 scr_d     = 5.5;       // agujero de paso (M5)
 head_d    = 13;        // hueco para la cabeza con valona y la llave de vaso
-cl_w      = 21;        // ancho de la abrazadera a lo largo del manillar
+cl_w      = 19;        // ancho de la abrazadera a lo largo del manillar (foto: ~19)
 bar_d     = 22.2;      // manillar
-bar_y     = -13.6;     // eje del manillar respecto al apoyo de las cabezas
-ring_r    = 17;        // radio exterior del aro de la abrazadera
-boss_d    = 16.5;      // cilindro de arriba donde rosca el brazo del espejo
+bar_y     = -16;       // eje del manillar respecto al apoyo de las cabezas (foto: ~16)
+ring_r    = 19.7;      // radio exterior del aro de la abrazadera (foto: ~19,7)
+boss_d    = 13;        // cilindro de arriba donde rosca el brazo del espejo (foto: ~13)
 boss_y    = -7.6;      // su eje respecto al apoyo de las cabezas
-boss_z1   = 40;        // hasta dónde sube
-ear_w     = 13;        // orejeta del tornillo de abajo
-ear_bot   = 7;         // lo que baja la abrazadera por debajo del eje del tornillo de abajo
-cl_depth  = 31;        // fondo de la abrazadera completa (las dos mitades) desde el apoyo de las cabezas
+boss_z1   = 35.5;      // hasta dónde sube (foto: ~19,5 por encima del tornillo de arriba)
+ear_w     = 19;        // orejeta del tornillo de abajo
+ear_bot   = 5;         // del centro del tornillo de abajo al borde de abajo de la abrazadera (foto: ~5)
+cl_depth  = 32;        // fondo de la abrazadera completa (las dos mitades) desde el apoyo de las cabezas
 clear     = 1;         // holgura alrededor de la abrazadera
 
 /* [Tapa] */
@@ -39,7 +39,7 @@ plate_y   = 4.5;       // cara interior de la tapa (deja pasar el abombado del a
 plate_t   = 5;         // grosor de la tapa
 head_sink = 3;         // la cabeza se hunde en la tapa
 cover_m   = 2.5;       // margen de la tapa a cada lado de la abrazadera
-cover_top = 27;        // hasta dónde sube la tapa (el cilindro del espejo queda libre)
+cover_top = 25;        // hasta dónde sube la tapa (el cilindro del espejo queda libre)
 round_r   = 3;
 
 /* [Interruptor] */

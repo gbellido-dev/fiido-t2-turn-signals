@@ -187,15 +187,15 @@ Plano del hueco del interruptor y del tapón ([SVG](planos/hueco_interruptor_ret
 
 ![Plano del hueco](planos/hueco_interruptor_retrovisor.png)
 
-**Medidas estimadas a partir de las fotos. Compruébalas con el calibre antes de imprimir:**
+**Medidas de la abrazadera.** La distancia entre tornillos está medida; el resto sale de las fotos con regla ([1](img/medidas_abrazadera_1.png), [2](img/medidas_abrazadera_2.png)):
 
 | Parámetro | Valor | Qué es |
 |---|---|---|
-| `scr_sp` | 36 | distancia entre los ejes de los dos tornillos |
+| `scr_sp` | **32** (medido) | distancia entre los centros de los dos tornillos (A) |
+| `ear_bot` | 5 | del centro del tornillo de abajo al borde de abajo de la abrazadera (B): la cápsula va justo debajo |
+| `bar_y` | −16 | grosor desde el apoyo de las cabezas hasta la cara de unión, donde está el eje del manillar (C) |
+| `cl_w` | 19 | ancho de la abrazadera a lo largo del manillar |
+| `ring_r` | 19,7 | radio exterior del aro |
+| `boss_d`, `boss_z1` | 13 / 35,5 | cilindro del espejo: diámetro y hasta dónde sube |
 | `scr_d` | 5,5 | agujero de paso (M5) |
-| `head_d` | 13 | hueco para la cabeza o la llave |
-| `cl_w` | 21 | ancho de la abrazadera a lo largo del manillar |
-| `bar_y` | −13,6 | distancia del asiento de las cabezas al eje del manillar |
-| `ear_bot` | 7 | cuánto baja la abrazadera por debajo del eje del tornillo de abajo (la cápsula va justo debajo) |
-| `cl_depth` | 31 | fondo de la abrazadera entera (las dos mitades) |
 | `tilt` | −15 | inclinación de la palanca (0 = horizontal) |
