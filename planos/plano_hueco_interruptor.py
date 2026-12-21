@@ -1,6 +1,6 @@
 # Plano del hueco del interruptor (interruptor_retrovisor.scad), en el marco de la cápsula
 S = 12.0  # px por mm
-cav_x, cav_y, cav_len, panel_t, plug_len, wall, bush_d = 15, 11, 18, 3, 4, 2.2, 6.6
+cav_x, cav_y, cav_len, panel_t, plug_len, wall, bush_d = 14, 9, 18, 3, 4, 3.2, 6.6
 pod_w = 26; pod_h2 = cav_y + 2*wall; L = panel_t + cav_len + plug_len
 plug_tol, plug_fl, cable_d = 0.15, 2, 5
 o = []
@@ -51,10 +51,9 @@ line(ox2+P(plug_len),oy2+P(wall),ox2+P(plug_len),oy2+P(wall+cav_y),"hid")
 text(ox2+P(plug_len)/2, oy2+P(pod_h2)+125, "tapón 4", "n"); line(ox2+P(plug_len)/2, oy2+P(pod_h2)+110, ox2+P(plug_len)/2, oy2+P(pod_h2)-P(wall), "ld")
 # interruptor de referencia (punteado)
 bx = ox2+P(L-panel_t)
-rect(bx-P(1.5+10),oy2+P(pod_h2/2-4),P(10),P(8),"ref")
-rect(bx-P(1.5+10+5),oy2+P(pod_h2/2)-P(0.6),P(5),P(1.2),"ref"); text(bx-P(14), oy2+P(pod_h2/2)-12, "patillas 5", "r")
-rect(bx-P(1.5),oy2+P(pod_h2/2-4.75),P(1.5),P(9.5),"ref")
-text(bx-P(7), oy2+P(pod_h2/2)+5, "cuerpo 10", "r")
+rect(bx-P(10),oy2+P(pod_h2/2-4),P(10),P(8),"ref")
+rect(bx-P(10+5),oy2+P(pod_h2/2)-P(0.6),P(5),P(1.2),"ref"); text(bx-P(12.5), oy2+P(pod_h2/2)-12, "patillas 5", "r")
+text(bx-P(5), oy2+P(pod_h2/2)+5, "cuerpo 10", "r")
 line(ox2+P(L/2), oy2-P(1)+0, ox2+P(L/2), oy2+P(pod_h2)+P(1),"ax0")
 # cotas
 dimh(ox2,ox2+P(L),oy2-25,oy2)
@@ -102,17 +101,17 @@ text(ax+P(fw/2), ay+P(plug_len+plug_fl)+45, f"holgura {fmt(plug_tol)} por lado (
 
 # ---- tabla ----
 tx, ty = 640, 720
-rows = [("cav_x","15","ancho del hueco (a lo largo del manillar)"),
-        ("cav_y","11","alto del hueco"),
+rows = [("cav_x","14","ancho del hueco: interruptor 13 + 0,5 por lado"),
+        ("cav_y","9","alto del hueco: interruptor 8 + 0,5 por lado"),
         ("cav_len","18","del panel al tapón (cuerpo + patillas + soldaduras)"),
         ("panel_t","3","grosor del panel (lo que aprieta la tuerca)"),
         ("bush_d","6,6","agujero del casquillo (1/4\" o M6)"),
-        ("wall","2,2","pared arriba/abajo del hueco")]
+        ("wall","3,2","pared arriba/abajo del hueco")]
 text(tx, ty-12, "Parámetros (mm) · interruptor_retrovisor.scad", "h", "start")
 for i,(a,b,c) in enumerate(rows):
     y = ty+18+i*26
     text(tx, y, a, "m", "start"); text(tx+110, y, b, "m", "start"); text(tx+170, y, c, "t", "start")
-text(tx, ty+18+6*26+8, "Punteado rojo: interruptor supuesto (cuerpo 13 × 8 × 10, patillas 5, casquillo 6,35).", "n", "start")
+text(tx, ty+18+6*26+8, "Punteado rojo: interruptor supuesto (cuerpo 13 × 8 × 10, patillas 5, casquillo 6,35), SIN la tuerca interior: el cuerpo apoya en el panel.", "n", "start")
 text(40, H-20, "Escala 12:1 en pantalla · cotas en mm · Fiido T2 – mando de intermitentes sobre la abrazadera del retrovisor", "n", "start")
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">

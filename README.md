@@ -172,7 +172,8 @@ Es simétrica, así que vale para los dos lados del manillar.
 - `interruptor_retrovisor.stl`: la pieza, ya orientada para imprimir.
 - `interruptor_retrovisor_tapon.stl`: tapón trasero a presión con salida de cable Ø5. La holgura se ajusta con `plug_tol`.
 - Montaje:
-  1. Mete el interruptor por detrás y apriétalo con su tuerca.
+  1. Quita la tuerca interior del interruptor (la que queda entre el cuerpo y el panel): no cabe en el hueco y no hace falta. Mete el interruptor por detrás hasta que el cuerpo apoye en el panel y apriétalo con la tuerca exterior.
+     El hueco mide 14 × 9 mm: deja 0,5 mm de holgura por lado a un cuerpo de 13 × 8 mm.
   2. Suelda los cables y pon el tapón.
   3. Monta la pieza con los tornillos **unos 6,5 mm más largos** que los originales (M5 según las fotos; comprueba la métrica).
 - Impresión: de lado, con el perfil apoyado en la cama.

@@ -46,10 +46,10 @@ round_r   = 3;
 // Interruptor miniatura típico: cuerpo 13 x 8 x 10, casquillo 1/4"-40 o M6.
 bush_d    = 6.6;
 panel_t   = 3;
-cav_x     = 15;
-cav_y     = 11;
+cav_x     = 14;        // interruptor 13 + 0,5 de holgura por lado
+cav_y     = 9;         // interruptor 8 + 0,5 de holgura por lado
 cav_len   = 18;        // del panel al tapón: cuerpo + patillas + soldaduras
-wall      = 2.2;
+wall      = 3.2;       // pared arriba/abajo (la cápsula mantiene su tamaño exterior)
 tilt      = -15;       // inclinación de la palanca: negativo = hacia abajo, como en el croquis
 flush     = 0;         // cuánto sobresale el panel respecto a la cara de la tapa
 pod_gap   = 1;         // separación extra entre la cápsula y la parte de abajo de la abrazadera
@@ -162,13 +162,13 @@ module tapon() {
 
 module switch_ref() {
     sw_frame() translate([0, 0, -panel_t]) {
-        color("red") translate([-6.5, -4, -11.5]) cube([13, 8, 10]);
+        // sin la tuerca interior: el cuerpo apoya directamente en el panel y aprieta la exterior
+        color("red") translate([-6.5, -4, -10]) cube([13, 8, 10]);
         color("silver") {
-            translate([0, 0, -1.5]) cylinder(d = 6.35, h = 11.5);
-            translate([0, 0, -1.5]) cylinder(d = 9.5, h = 1.5, $fn = 6);
+            cylinder(d = 6.35, h = 10);
             translate([0, 0, panel_t]) cylinder(d = 9.5, h = 2.5, $fn = 6);
             translate([0, 0, 10]) cylinder(d1 = 3, d2 = 4.5, h = 11);
-            for (x = [-4.7, 0, 4.7]) translate([x - 0.6, -1, -16.5]) cube([1.2, 2, 5]);
+            for (x = [-4.7, 0, 4.7]) translate([x - 0.6, -1, -15]) cube([1.2, 2, 5]);
         }
     }
 }
