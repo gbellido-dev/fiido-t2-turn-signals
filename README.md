@@ -154,3 +154,35 @@ Archivos para imprimir:
   voladizo a 15°, así que no necesita soportes.
 
 ![A imprimir](img/interruptor_v2A_imprimir.png)
+
+### Mando sobre la abrazadera del retrovisor (`interruptor_retrovisor.scad`)
+
+Usa **los dos tornillos** de la abrazadera del retrovisor. Una tapa se apoya sobre la mitad visible de la abrazadera (los tornillos la atraviesan y sus cabezas quedan hundidas 3 mm). El interruptor **no va encima de la abrazadera, sino fuera, a su lado**: la cápsula se apoya justo por encima del manillar y se esconde detrás del plano de la tapa. El panel del interruptor queda **a ras de la cara de la tapa** y solo sobresalen la tuerca y la palanca, que apunta hacia el ciclista.
+
+![Vista desde el lado de la cápsula](img/retrovisor_lado.png)
+![Vista 3D](img/retrovisor_3d.png)
+![Desde el ciclista](img/retrovisor_ciclista.png)
+
+- `interruptor_retrovisor_izq.stl`: manillar izquierdo, con la cápsula hacia la potencia.
+- `interruptor_retrovisor_der.stl`: manillar derecho (`side=+1`).
+- `interruptor_retrovisor_tapon.stl`: tapón trasero a presión con salida de cable Ø5. La holgura se ajusta con `plug_tol`.
+- Montaje:
+  1. Mete el interruptor por detrás y apriétalo con su tuerca contra el panel.
+  2. Suelda los cables y pon el tapón.
+  3. Monta la pieza sobre la abrazadera con los tornillos **unos 6,5 mm más largos** que los originales (M5 según las fotos; comprueba la métrica).
+- Impresión: boca abajo, sobre la cara de la tapa (el panel está en el mismo plano). El hueco del interruptor queda vertical y no necesita soportes.
+
+![Orientación de impresión](img/retrovisor_imprimir.png)
+
+**Medidas estimadas a partir de las fotos. Compruébalas con el calibre antes de imprimir:**
+
+| Parámetro | Valor | Qué es |
+|---|---|---|
+| `scr_sp` | 36 | distancia entre los ejes de los dos tornillos |
+| `scr_d` | 5,5 | agujero de paso (M5) |
+| `head_d` | 13 | hueco para la cabeza o la llave |
+| `cl_w` | 21 | ancho de la abrazadera a lo largo del manillar |
+| `bar_y` | −13,6 | distancia del asiento de las cabezas al eje del manillar |
+| `boss_*` | — | cilindro del espejo (por defecto arriba, `boss_up=true`) |
+| `pan_z` | 22 | altura del interruptor sobre el eje del manillar |
+| `tilt` | 0 | inclinación de la palanca hacia arriba (subirla hace que la cápsula sobresalga más) |
