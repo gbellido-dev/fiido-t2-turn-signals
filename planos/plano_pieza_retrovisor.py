@@ -1,6 +1,6 @@
 import re, math, sys
 D = dict(zip("pan_y pan_z L pod_w pod_h face_y cl_bot cover_top scr_sp head_sink plate_y tilt panel_t cav_len plug_len cav_x cav_y bush_d scr_d head_d leg_d".split(),
-  [7.50709, -36.9081, 25, 24, 7.7, 9.5, -21, 25, 32, 3, 4.5, -15, 3, 18, 4, 14, 9, 6.6, 5.5, 13, 9]))
+  [7.50709, -36.9081, 25, 22, 7.7, 9.5, -21, 25, 32, 3, 4.5, -15, 3, 18, 4, 14, 9, 6.6, 6.5, 13, 9]))
 def paths(f):
     s = open(f).read()
     return re.findall(r'<path d="([^"]+)"', s, re.S)
@@ -90,10 +90,10 @@ for z in (16, -16):
     o.append(f'<circle cx="{c[0]:.1f}" cy="{c[1]:.1f}" r="{S*D["head_d"]/2:.1f}" class="v"/>')
     v2.axis(-16, z, 16, z)
 v2.axis(0, 29, 0, -47)
-v2.dimh(-12, 12, 31, 25, side=-1)
-v2.dimv(-16, 16, 18, 12, fmt(32), side=1)
-v2.dimv(16, D['cover_top'], 18, 12, side=1)
-v2.dimv(zmin, D['cover_top'], -24, -12, side=-1)
+v2.dimh(-11, 11, 31, 25, side=-1)
+v2.dimv(-16, 16, 18, 11, fmt(32), side=1)
+v2.dimv(16, D['cover_top'], 18, 11, side=1)
+v2.dimv(zmin, D['cover_top'], -24, -11, side=-1)
 v2.note(3.5, 16+3.5, f"Ø{fmt(D['head_d'])} × {fmt(D['head_sink'])} / Ø{fmt(D['scr_d'])}", 120, -60)
 v2.note(0, D['pan_z']+3.3, f"casquillo Ø{fmt(D['bush_d'])} (palanca)", 120, 40)
 c = v2.p(0, D['pan_z']); o.append(f'<circle cx="{c[0]:.1f}" cy="{c[1]:.1f}" r="{S*D["bush_d"]/2:.1f}" class="v"/>')
@@ -103,8 +103,8 @@ v2.dimv(D['pan_z'], -16, -18, -3.3, side=-1)
 v3 = View(1420, 300, S)
 text(1300, 60, "3 · PLANTA (desde arriba)", "h", "start")
 v3.shape("top.svg", "sil2")
-v3.dimh(-12, 12, 16, D['face_y'], side=-1)
-v3.dimv(YMIN, D['face_y'], 17, 12, side=1)
+v3.dimh(-11, 11, 16, D['face_y'], side=-1)
+v3.dimv(YMIN, D['face_y'], 17, 11, side=1)
 text(v3.p(0, 14)[0], v3.p(0, 14)[1]-40, "ciclista ↑", "n")
 
 # ---------- tabla ----------
@@ -113,7 +113,7 @@ rows = [("Tornillos", "M5, unos 6,5 mm más largos que los originales"),
         ("Distancia entre tornillos", "32 mm (medida)"),
         ("Cápsula del interruptor", f"debajo de la abrazadera, {fmt(-D['cl_bot']-0)} − … 2 mm de holgura bajo su borde"),
         ("Hueco del interruptor", "14 × 9 mm, 18 mm hasta el tapón + 4 del tapón"),
-        ("Ancho de la pieza", "24 mm (abrazadera 19 + 2,5 por lado)"),
+        ("Ancho de la pieza", "22 mm (abrazadera 17 + 2,5 por lado)"),
         ("Impresión", "de lado, con este perfil apoyado en la cama; brim")]
 rows[2] = ("Cápsula del interruptor", "justo debajo de la abrazadera, con 2 mm de holgura")
 text(tx, ty-14, "Resumen", "h", "start")

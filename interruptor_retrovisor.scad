@@ -19,16 +19,16 @@ show_ref = true;       // en "montado": abrazadera, manillar e interruptor de re
 
 /* [Abrazadera del retrovisor (MEDIR)] */
 scr_sp    = 32;        // distancia entre los dos tornillos (medida: 32)
-scr_d     = 5.5;       // agujero de paso (M5)
+scr_d     = 6.5;       // agujero de paso (M5 con holgura de sobra)
 head_d    = 13;        // hueco para la cabeza con valona y la llave de vaso
-cl_w      = 19;        // ancho de la abrazadera a lo largo del manillar (foto: ~19)
+cl_w      = 17;        // ancho de la abrazadera a lo largo del manillar (probado: el hueco de 19+2 quedaba 2 mm ancho)
 bar_d     = 22.2;      // manillar
 bar_y     = -16;       // eje del manillar respecto al apoyo de las cabezas (foto: ~16)
 ring_r    = 19.7;      // radio exterior del aro de la abrazadera (foto: ~19,7)
 boss_d    = 13;        // cilindro de arriba donde rosca el brazo del espejo (foto: ~13)
 boss_y    = -7.6;      // su eje respecto al apoyo de las cabezas
 boss_z1   = 35.5;      // hasta dónde sube (foto: ~19,5 por encima del tornillo de arriba)
-ear_w     = 19;        // orejeta del tornillo de abajo
+ear_w     = cl_w;      // orejeta del tornillo de abajo
 ear_bot   = 5;         // del centro del tornillo de abajo al borde de abajo de la abrazadera (foto: ~5)
 cl_depth  = 32;        // fondo de la abrazadera completa (las dos mitades) desde el apoyo de las cabezas
 clear     = 1;         // holgura alrededor de la abrazadera
@@ -95,8 +95,10 @@ module rbox(p0, p1, r) {
 module clamp_model(c = 0) {
     // aro
     translate([0, bar_y, 0]) rotate([0, 90, 0]) cylinder(r = ring_r + c, h = cl_w + 2 * c, center = true);
-    // cuerpo entre el aro y los asientos de los tornillos (las dos mitades)
-    translate([-cl_w / 2 - c, -cl_depth - c, -scr_sp / 2 - 4 - c]) cube([cl_w + 2 * c, cl_depth + 2 * c, scr_sp + 8 + 2 * c]);
+    // cuerpo entre el aro y los asientos de los tornillos (las dos mitades). Por arriba sigue hasta
+    // el final de la abrazadera, donde se curva hacia el cilindro del espejo: el hueco de la pieza
+    // queda abierto por ese extremo y no hay ningún borde que tropiece con esa curva
+    translate([-cl_w / 2 - c, -cl_depth - c, -scr_sp / 2 - 4 - c]) cube([cl_w + 2 * c, cl_depth + 2 * c, boss_z1 + scr_sp / 2 + 4 + 2 * c]);
     // cilindro del espejo
     translate([0, boss_y, scr_sp / 2 - 8]) cylinder(d = boss_d + 2 * c, h = boss_z1 - scr_sp / 2 + 8 + c);
     // orejeta del tornillo de abajo

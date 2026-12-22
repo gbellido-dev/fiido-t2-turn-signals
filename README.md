@@ -162,6 +162,7 @@ Usa **los dos tornillos** de la abrazadera del retrovisor. La pieza abraza la ca
 - El cuerpo del interruptor queda escondido debajo de la abrazadera, en su mismo plano.
 - Solo asoman la tuerca y la palanca, hacia el ciclista e inclinada 15° hacia abajo (`tilt`).
 - El frontal queda a ras de la cara de la pieza.
+- El rebaje que abraza la abrazadera queda abierto por arriba: no hay borde que choque con la curva donde la abrazadera pasa al cilindro del espejo.
 
 Es simétrica, así que vale para los dos lados del manillar.
 
@@ -208,8 +209,8 @@ Plano del hueco del interruptor y del tapón ([SVG](planos/hueco_interruptor_ret
 | `scr_sp` | **32** (medido) | distancia entre los centros de los dos tornillos (A) |
 | `ear_bot` | 5 | del centro del tornillo de abajo al borde de abajo de la abrazadera (B): la cápsula va justo debajo |
 | `bar_y` | −16 | grosor desde el apoyo de las cabezas hasta la cara de unión, donde está el eje del manillar (C) |
-| `cl_w` | 19 | ancho de la abrazadera a lo largo del manillar |
+| `cl_w` | 17 | ancho de la abrazadera a lo largo del manillar (probado: con 19 el hueco quedaba 2 mm ancho); la pieza mide 22 de ancho |
 | `ring_r` | 19,7 | radio exterior del aro |
 | `boss_d`, `boss_z1` | 13 / 35,5 | cilindro del espejo: diámetro y hasta dónde sube |
-| `scr_d` | 5,5 | agujero de paso (M5) |
+| `scr_d` | 6,5 | agujero de paso (M5 con holgura) |
 | `tilt` | −15 | inclinación de la palanca (0 = horizontal) |

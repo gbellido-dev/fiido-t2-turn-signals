@@ -1,7 +1,7 @@
 # Plano del hueco del interruptor (interruptor_retrovisor.scad), en el marco de la cápsula
 S = 12.0  # px por mm
 cav_x, cav_y, cav_len, panel_t, plug_len, wall, bush_d = 14, 9, 18, 3, 4, 3.2, 6.6
-pod_w = 24; pod_h2 = cav_y + 2*wall; L = panel_t + cav_len + plug_len
+pod_w = 22; pod_h2 = cav_y + 2*wall; L = panel_t + cav_len + plug_len
 plug_tol, cable_d, plug_end, lip_len, lip_w = 0.15, 5, 1.6, 3, 1.2
 o = []
 def P(x): return x*S
